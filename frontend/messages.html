@@ -1,0 +1,714 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediConnect — Messages</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant/60 shadow-sm">
+      <div class="max-w-[1360px] mx-auto h-full px-gutter-lg lg:px-page-margin flex items-center justify-between gap-gutter-lg">
+
+        <!-- Brand & Global Search -->
+        <div class="flex items-center gap-gutter-xl flex-1 min-w-0">
+          <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue rounded">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+              <rect width="32" height="32" rx="8" fill="#0F2942"></rect>
+              <path d="M16 7V25M7 16H25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+              <circle cx="16" cy="7" r="2.2" fill="#0D9488"></circle>
+              <circle cx="25" cy="16" r="2.2" fill="#0D9488"></circle>
+              <circle cx="16" cy="25" r="2.2" fill="#3B82F6"></circle>
+              <circle cx="7" cy="16" r="2.2" fill="#3B82F6"></circle>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary-container tracking-tight">MediConnect</span>
+          </a>
+
+          <!-- COMPONENT: input-field-search -->
+          <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative hidden sm:flex items-center w-full max-w-xs lg:max-w-md">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search doctors, specialties, hospitals</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search doctors, specialties, hospitals..." class="w-full rounded-full border border-light-outline-variant/80 bg-light-surface-container-low pl-10 pr-4 py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 transition-colors duration-state-change ease-state-change">
+          </label>
+        </div>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-sm h-full">
+          <a href="index.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="network.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">My Network</span>
+          </a>
+          <a href="find-doctors.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_search</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Find Doctors</span>
+          </a>
+          <a href="messages.html" aria-current="page" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-primary-container border-b-2 border-light-primary-container transition-colors duration-state-change ease-state-change">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mail</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="2 unread messages" class="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Messages</span>
+          </a>
+          <a href="notifications.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="5 unread notifications" class="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">5</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Notifications</span>
+          </a>
+        </nav>
+
+        <!-- Profile Avatar Dropdown & Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0 relative">
+          <button id="profile-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-gutter-sm py-1 pl-1 pr-gutter-sm rounded-full border border-light-outline-variant/50 bg-light-surface-container-low/50 hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue transition-colors duration-state-change ease-state-change">
+            <!-- COMPONENT: avatar-image -->
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Ananya Sharma" class="w-8 h-8 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+              <img src="assets/images/messages/image_1.png" alt="Dr. Ananya Sharma" class="w-full h-full object-cover object-top">
+            </div>
+            <span data-design-text-token="label-md" class="hidden lg:inline font-label text-label-md text-light-on-surface">Dr. Ananya</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="profile-dropdown" hidden class="absolute right-0 top-12 w-60 bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md shadow-md py-gutter-xs z-50">
+            <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant/40">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dr. Ananya Sharma</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cardiologist · Apollo Hospitals</p>
+            </div>
+            <a href="profile.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">person</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">View Profile</span>
+            </a>
+            <a href="index.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">home</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Home Feed</span>
+            </a>
+            <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">settings</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Account Settings</span>
+            </a>
+          </div>
+
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-lg py-gutter-md shadow-sm">
+        <div class="mb-gutter-md">
+          <label class="relative flex items-center w-full">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search doctors, specialties, hospitals</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search doctors, specialties, hospitals..." class="w-full rounded-full border border-light-outline-variant/80 bg-light-surface-container-low pl-9 pr-4 py-gutter-xs font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+          </label>
+        </div>
+        <nav aria-label="Mobile Navigation" class="grid grid-cols-5 gap-gutter-xs text-center">
+          <a href="index.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="network.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Network</span>
+          </a>
+          <a href="find-doctors.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_search</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Doctors</span>
+          </a>
+          <a href="messages.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-primary-container bg-soft-blue-surface">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Messages</span>
+          </a>
+          <a href="notifications.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Messaging Workspace -->
+    <main class="w-full max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin pt-[88px] pb-section flex-1 flex flex-col">
+
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-[336px_minmax(0,1fr)] lg:grid-cols-[368px_minmax(0,1fr)] min-h-[680px] flex-1">
+
+        <!-- LEFT PANEL: Conversations List -->
+        <aside id="conv-list-panel" aria-label="Conversations" class="flex flex-col border-b md:border-b-0 md:border-r border-light-outline-variant/60 min-w-0">
+
+          <!-- Left Panel Header -->
+          <div class="p-gutter-lg border-b border-light-outline-variant/40 flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Messages</h1>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1.5 px-gutter-sm py-0.5 rounded-full bg-teal-surface text-light-secondary border border-light-secondary/20">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-accent"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2 unread</span>
+              </span>
+            </div>
+
+            <!-- Search Conversations -->
+            <label class="relative flex items-center w-full">
+              <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search conversations</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="conv-search" type="search" placeholder="Search conversations..." class="w-full rounded-full border border-light-outline-variant/80 bg-light-surface-container-low/70 pl-9 pr-gutter-md py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 transition-colors duration-state-change ease-state-change">
+            </label>
+
+            <!-- Filter Tabs: All, Unread, Archived -->
+            <div role="tablist" aria-label="Filter conversations" class="grid grid-cols-3 gap-gutter-xs p-1 rounded bg-light-surface-container-low">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="conv-filter-btn py-1.5 px-gutter-sm rounded-sm bg-light-surface-container-lowest text-light-primary-container shadow-sm transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">All</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="unread" class="conv-filter-btn py-1.5 px-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Unread</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="archived" class="conv-filter-btn py-1.5 px-gutter-sm rounded-sm text-light-on-surface-variant hover:text-light-primary-container transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Archived</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Conversation List -->
+          <div id="conversation-items" class="divide-y divide-light-outline-variant/40 flex-1 overflow-y-auto">
+
+            <!-- Conversation 1: Dr. Rajesh Nair (Selected) -->
+            <button type="button" class="conv-item w-full text-left p-gutter-lg flex items-start gap-gutter-md bg-soft-blue-surface/70 hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change" data-id="rajesh" data-name="Dr. Rajesh Nair" data-specialty="Cardiology · AIIMS New Delhi" data-avatar="../../images/avatar_rajesh.jpg" data-online="true" data-verified="true" data-unread="0" data-archived="false">
+              <div class="relative shrink-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Rajesh Nair" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+                  <img src="assets/images/messages/image_2.png" alt="Dr. Rajesh Nair" class="w-full h-full object-cover object-top">
+                </div>
+                <span title="Online" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success ring-2 ring-light-surface-container-lowest"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Dr. Rajesh Nair</p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0 tabular-nums">10:45 AM</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary truncate">Cardiology · AIIMS New Delhi</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate mt-1">
+                  You: Reviewing the protocol now—let&#39;s align tomorrow.
+                </p>
+              </div>
+            </button>
+
+            <!-- Conversation 2: Dr. Meera Patel (Unread) -->
+            <button type="button" class="conv-item w-full text-left p-gutter-lg flex items-start gap-gutter-md hover:bg-light-surface-container-low/70 transition-colors duration-state-change ease-state-change" data-id="meera" data-name="Dr. Meera Patel" data-specialty="Neurology · Manipal Hospitals" data-avatar="../../images/avatar_meera.jpg" data-online="true" data-verified="true" data-unread="1" data-archived="false">
+              <div class="relative shrink-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Meera Patel" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+                  <img src="assets/images/messages/image_3.png" alt="Dr. Meera Patel" class="w-full h-full object-cover object-top">
+                </div>
+                <span title="Online" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success ring-2 ring-light-surface-container-lowest"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Dr. Meera Patel</p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary shrink-0 tabular-nums">9:15 AM</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Neurology · Manipal Hospitals</p>
+                <div class="flex items-center justify-between gap-gutter-sm mt-1">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">
+                    Can we review the stroke-cardiology grand rounds slides?
+                  </p>
+                  <span class="unread-pill inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary shrink-0 tabular-nums">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Conversation 3: Dr. Elena Rostova (Unread) -->
+            <button type="button" class="conv-item w-full text-left p-gutter-lg flex items-start gap-gutter-md hover:bg-light-surface-container-low/70 transition-colors duration-state-change ease-state-change" data-id="elena" data-name="Dr. Elena Rostova" data-specialty="Endocrinology · Apollo Hospitals" data-avatar="../../images/avatar_elena.jpg" data-online="true" data-verified="true" data-unread="1" data-archived="false">
+              <div class="relative shrink-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Elena Rostova" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+                  <img src="assets/images/messages/image_4.png" alt="Dr. Elena Rostova" class="w-full h-full object-cover object-top">
+                </div>
+                <span title="Online" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-success ring-2 ring-light-surface-container-lowest"></span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Dr. Elena Rostova</p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary shrink-0">Yesterday</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Endocrinology · Apollo Hospitals</p>
+                <div class="flex items-center justify-between gap-gutter-sm mt-1">
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface truncate">
+                    Our GLP-1 cardiovascular outcomes abstract was accepted!
+                  </p>
+                  <span class="unread-pill inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary shrink-0 tabular-nums">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">1</span>
+                  </span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Conversation 4: Dr. Vikram Mehta -->
+            <button type="button" class="conv-item w-full text-left p-gutter-lg flex items-start gap-gutter-md hover:bg-light-surface-container-low/70 transition-colors duration-state-change ease-state-change" data-id="vikram" data-name="Dr. Vikram Mehta" data-specialty="Oncology · Tata Memorial Hospital" data-avatar="../../images/avatar_vikram.jpg" data-online="false" data-verified="true" data-unread="0" data-archived="false">
+              <div class="relative shrink-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Vikram Mehta" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+                  <img src="assets/images/messages/image_5.png" alt="Dr. Vikram Mehta" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Dr. Vikram Mehta</p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0 tabular-nums">Dec 24</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Oncology · Tata Memorial Hospital</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate mt-1">
+                  Thanks for sharing the cardio-oncology consensus paper.
+                </p>
+              </div>
+            </button>
+
+            <!-- Conversation 5: Dr. Arjun Kulkarni (Archived) -->
+            <button type="button" hidden class="conv-item w-full text-left p-gutter-lg flex items-start gap-gutter-md hover:bg-light-surface-container-low/70 transition-colors duration-state-change ease-state-change" data-id="arjun" data-name="Dr. Arjun Kulkarni" data-specialty="Pulmonology · Fortis Memorial" data-avatar="../../images/avatar_arjun.jpg" data-online="false" data-verified="true" data-unread="0" data-archived="true">
+              <div class="relative shrink-0">
+                <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Arjun Kulkarni" class="w-12 h-12 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+                  <img src="assets/images/messages/image_6.png" alt="Dr. Arjun Kulkarni" class="w-full h-full object-cover object-top">
+                </div>
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Dr. Arjun Kulkarni</p>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0 tabular-nums">Dec 19</span>
+                </div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant truncate">Pulmonology · Fortis Memorial</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate mt-1">
+                  Let&#39;s reconnect after the Respiratory Summit in January.
+                </p>
+              </div>
+            </button>
+
+          </div>
+        </aside>
+
+        <!-- RIGHT PANEL: Active Conversation & Empty State -->
+        <section id="active-chat-panel" aria-label="Active Conversation" class="hidden md:flex flex-col min-w-0 bg-light-surface-container-lowest">
+
+          <!-- Active Conversation Wrapper -->
+          <div id="active-chat-view" class="flex flex-col flex-1 min-h-0">
+
+            <!-- Conversation Header -->
+            <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <button id="mobile-back-btn" type="button" aria-label="Back to conversations" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+                </button>
+                <div class="relative shrink-0">
+                  <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Rajesh Nair" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+                    <img id="chat-header-avatar" src="assets/images/messages/image_2.png" alt="Dr. Rajesh Nair" class="w-full h-full object-cover object-top">
+                  </div>
+                  <span id="chat-header-online-dot" class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-success ring-2 ring-light-surface-container-lowest"></span>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <h2 id="chat-header-name" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface truncate">Dr. Rajesh Nair</h2>
+                    <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Physician" aria-label="Verified Physician">verified</span>
+                  </div>
+                  <p id="chat-header-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">
+                    Cardiology · AIIMS New Delhi · <span class="text-light-secondary">Online</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm shrink-0 relative">
+                <a href="profile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">View Profile</span>
+                </a>
+                <button id="chat-more-btn" type="button" aria-label="Conversation options" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant/60 text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                </button>
+                <div id="chat-more-dropdown" hidden class="absolute right-0 top-11 w-52 bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md shadow-md py-gutter-xs z-30">
+                  <a href="profile.html" class="sm:hidden flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">person</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">View Profile</span>
+                  </a>
+                  <button id="clear-selection-btn" type="button" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-left text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant" aria-hidden="true">close</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm">Close Conversation</span>
+                  </button>
+                </div>
+              </div>
+            </header>
+
+            <!-- Message Area -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg bg-light-surface-container-low/40">
+
+              <!-- Date Separator: Yesterday -->
+              <div class="flex items-center justify-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/50 text-light-on-surface-variant">Yesterday</span>
+              </div>
+
+              <!-- Received Message -->
+              <div class="flex items-end gap-gutter-sm max-w-[85%] sm:max-w-[75%]">
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-light-outline-variant/60 shrink-0 hidden sm:block">
+                  <img src="assets/images/messages/image_2.png" alt="Dr. Rajesh Nair" class="w-full h-full object-cover object-top">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg rounded-bl-sm px-gutter-lg py-gutter-md shadow-sm">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                      Good morning Dr. Ananya. Are you attending the National Interventional Cardiology Symposium in Mumbai next month?
+                    </p>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-1 tabular-nums">11:20 AM</span>
+                </div>
+              </div>
+
+              <!-- Sent Message -->
+              <div class="flex flex-col items-end gap-1 self-end max-w-[85%] sm:max-w-[75%]">
+                <div class="bg-light-primary-container text-light-on-primary-container rounded-lg rounded-br-sm px-gutter-lg py-gutter-md shadow-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                    Yes, I&#39;m presenting our multi-center echocardiography registry findings on Saturday morning. Would be great to catch up between sessions.
+                  </p>
+                </div>
+                <div class="flex items-center gap-1 px-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">11:28 AM</span>
+                  <span class="material-symbols-outlined text-[15px] text-light-secondary" title="Read" aria-label="Read">done_all</span>
+                </div>
+              </div>
+
+              <!-- Date Separator: Today -->
+              <div class="flex items-center justify-center">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant/50 text-light-on-surface-variant">Today</span>
+              </div>
+
+              <!-- Received Message + Attachment Preview -->
+              <div class="flex items-end gap-gutter-sm max-w-[85%] sm:max-w-[75%]">
+                <div class="w-8 h-8 rounded-full overflow-hidden border border-light-outline-variant/60 shrink-0 hidden sm:block">
+                  <img src="assets/images/messages/image_2.png" alt="Dr. Rajesh Nair" class="w-full h-full object-cover object-top">
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-lg rounded-bl-sm px-gutter-lg py-gutter-md shadow-sm">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                      That sounds fantastic. I&#39;ve compiled our updated ESC heart failure guideline titration protocol for the panel discussion — sharing the reference brief below.
+                    </p>
+                  </div>
+
+                  <!-- File Attachment Preview -->
+                  <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-md shadow-sm flex items-center justify-between gap-gutter-md">
+                    <div class="flex items-center gap-gutter-md min-w-0">
+                      <div class="w-10 h-10 rounded bg-soft-blue-surface text-light-primary-container inline-flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+                      </div>
+                      <div class="min-w-0">
+                        <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">ESC_HF_Titration_Protocol_2026.pdf</p>
+                        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">1.8 MB · Clinical Reference PDF</p>
+                      </div>
+                    </div>
+                    <button type="button" aria-label="Preview attachment" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change shrink-0">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">download</span>
+                    </button>
+                  </div>
+
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-1 tabular-nums">10:42 AM</span>
+                </div>
+              </div>
+
+              <!-- Sent Message -->
+              <div class="flex flex-col items-end gap-1 self-end max-w-[85%] sm:max-w-[75%]">
+                <div class="bg-light-primary-container text-light-on-primary-container rounded-lg rounded-br-sm px-gutter-lg py-gutter-md shadow-sm">
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                    Thank you, Rajesh! Reviewing the protocol now—let&#39;s align on the panel slides tomorrow afternoon.
+                  </p>
+                </div>
+                <div class="flex items-center gap-1 px-1">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">10:45 AM</span>
+                  <span class="material-symbols-outlined text-[15px] text-light-secondary" title="Read" aria-label="Read">done_all</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">Read</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Message Composer -->
+            <form id="message-composer-form" class="p-gutter-md sm:p-gutter-lg border-t border-light-outline-variant/60 bg-light-surface-container-lowest flex items-center gap-gutter-sm">
+              <button type="button" aria-label="Attach file" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">attach_file</span>
+              </button>
+              <button type="button" aria-label="Insert emoji" class="inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sentiment_satisfied</span>
+              </button>
+              <label class="flex-1 min-w-0">
+                <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Write a message</span>
+                <input id="composer-input" type="text" placeholder="Write a message..." class="w-full rounded-full border border-light-outline-variant bg-light-surface-container-low/60 px-gutter-lg py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 transition-colors duration-state-change ease-state-change">
+              </label>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md hidden sm:inline">Send</span>
+              </button>
+            </form>
+
+          </div>
+
+          <!-- 3. Empty Conversation State (Hidden by default) -->
+          <div id="empty-chat-state" hidden class="flex-1 flex flex-col items-center justify-center text-center p-gutter-xl">
+            <div class="w-16 h-16 rounded-full bg-soft-blue-surface text-light-primary-container inline-flex items-center justify-center mb-gutter-md">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">forum</span>
+            </div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">No conversation selected</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-sm mt-gutter-xs mb-gutter-lg text-pretty">
+              Select a colleague from your conversation list to continue a clinical discussion, or discover new peers in the directory.
+            </p>
+            <a href="find-doctors.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_search</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Find Doctors</span>
+            </a>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // Profile dropdown & mobile drawer
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      // Chat More Options dropdown
+      const chatMoreBtn = document.getElementById('chat-more-btn');
+      const chatMoreDropdown = document.getElementById('chat-more-dropdown');
+      if (chatMoreBtn && chatMoreDropdown) {
+        chatMoreBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = chatMoreDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            chatMoreDropdown.removeAttribute('hidden');
+            chatMoreBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            chatMoreDropdown.setAttribute('hidden', '');
+            chatMoreBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (profileDropdown && !profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+          profileDropdown.setAttribute('hidden', '');
+          profileBtn.setAttribute('aria-expanded', 'false');
+        }
+        if (chatMoreDropdown && !chatMoreDropdown.contains(e.target) && !chatMoreBtn.contains(e.target)) {
+          chatMoreDropdown.setAttribute('hidden', '');
+          chatMoreBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Conversation filtering & search
+      const convSearch = document.getElementById('conv-search');
+      const filterBtns = document.querySelectorAll('.conv-filter-btn');
+      const convItems = document.querySelectorAll('.conv-item');
+      let activeFilter = 'all';
+
+      function applyConvFilters() {
+        const query = (convSearch ? convSearch.value : '').trim().toLowerCase();
+        convItems.forEach(function (item) {
+          const name = (item.getAttribute('data-name') || '').toLowerCase();
+          const spec = (item.getAttribute('data-specialty') || '').toLowerCase();
+          const unread = parseInt(item.getAttribute('data-unread') || '0', 10);
+          const archived = item.getAttribute('data-archived') === 'true';
+
+          const matchesSearch = !query || name.includes(query) || spec.includes(query);
+          let matchesTab = true;
+          if (activeFilter === 'all') matchesTab = !archived;
+          if (activeFilter === 'unread') matchesTab = !archived && unread > 0;
+          if (activeFilter === 'archived') matchesTab = archived;
+
+          if (matchesSearch && matchesTab) {
+            item.removeAttribute('hidden');
+          } else {
+            item.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.classList.toggle('bg-light-surface-container-lowest', active);
+            b.classList.toggle('text-light-primary-container', active);
+            b.classList.toggle('shadow-sm', active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          applyConvFilters();
+        });
+      });
+
+      if (convSearch) {
+        convSearch.addEventListener('input', applyConvFilters);
+      }
+
+      // Conversation selection & mobile view switching
+      const convListPanel = document.getElementById('conv-list-panel');
+      const activeChatPanel = document.getElementById('active-chat-panel');
+      const activeChatView = document.getElementById('active-chat-view');
+      const emptyChatState = document.getElementById('empty-chat-state');
+      const mobileBackBtn = document.getElementById('mobile-back-btn');
+      const clearSelectionBtn = document.getElementById('clear-selection-btn');
+
+      const headerAvatar = document.getElementById('chat-header-avatar');
+      const headerName = document.getElementById('chat-header-name');
+      const headerMeta = document.getElementById('chat-header-meta');
+      const headerOnlineDot = document.getElementById('chat-header-online-dot');
+
+      convItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          convItems.forEach(function (c) {
+            c.classList.remove('bg-soft-blue-surface/70');
+          });
+          item.classList.add('bg-soft-blue-surface/70');
+
+          // Clear unread pill on click
+          item.setAttribute('data-unread', '0');
+          const pill = item.querySelector('.unread-pill');
+          if (pill) pill.remove();
+
+          // Update header
+          const name = item.getAttribute('data-name') || '';
+          const spec = item.getAttribute('data-specialty') || '';
+          const avatar = item.getAttribute('data-avatar') || '';
+          const isOnline = item.getAttribute('data-online') === 'true';
+
+          if (headerName) headerName.textContent = name;
+          if (headerAvatar) {
+            headerAvatar.src = avatar;
+            headerAvatar.alt = name;
+          }
+          if (headerMeta) {
+            headerMeta.innerHTML = spec + (isOnline ? ' · <span class="text-light-secondary">Online</span>' : ' · Offline');
+          }
+          if (headerOnlineDot) {
+            if (isOnline) headerOnlineDot.removeAttribute('hidden');
+            else headerOnlineDot.setAttribute('hidden', '');
+          }
+
+          if (emptyChatState) emptyChatState.setAttribute('hidden', '');
+          if (activeChatView) activeChatView.removeAttribute('hidden');
+
+          // Mobile: hide list, show active chat
+          if (window.innerWidth < 768) {
+            if (convListPanel) convListPanel.classList.add('hidden');
+            if (activeChatPanel) {
+              activeChatPanel.classList.remove('hidden');
+              activeChatPanel.classList.add('flex');
+            }
+          }
+        });
+      });
+
+      if (mobileBackBtn) {
+        mobileBackBtn.addEventListener('click', function () {
+          if (convListPanel) convListPanel.classList.remove('hidden');
+          if (activeChatPanel) {
+            activeChatPanel.classList.add('hidden');
+            activeChatPanel.classList.remove('flex');
+          }
+        });
+      }
+
+      if (clearSelectionBtn) {
+        clearSelectionBtn.addEventListener('click', function () {
+          if (chatMoreDropdown) chatMoreDropdown.setAttribute('hidden', '');
+          if (activeChatView) activeChatView.setAttribute('hidden', '');
+          if (emptyChatState) emptyChatState.removeAttribute('hidden');
+          convItems.forEach(function (c) {
+            c.classList.remove('bg-soft-blue-surface/70');
+          });
+        });
+      }
+
+      // Send message
+      const composerForm = document.getElementById('message-composer-form');
+      const composerInput = document.getElementById('composer-input');
+      const chatMessages = document.getElementById('chat-messages');
+
+      if (composerForm && composerInput && chatMessages) {
+        composerForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const text = composerInput.value.trim();
+          if (!text) return;
+
+          const wrapper = document.createElement('div');
+          wrapper.className = 'flex flex-col items-end gap-1 self-end max-w-[85%] sm:max-w-[75%]';
+
+          const bubble = document.createElement('div');
+          bubble.className = 'bg-light-primary-container text-light-on-primary-container rounded-lg rounded-br-sm px-gutter-lg py-gutter-md shadow-sm';
+          const p = document.createElement('p');
+          p.setAttribute('data-design-text-token', 'body-md');
+          p.className = 'font-body text-body-md text-pretty';
+          p.textContent = text;
+          bubble.appendChild(p);
+
+          const meta = document.createElement('div');
+          meta.className = 'flex items-center gap-1 px-1';
+          meta.innerHTML = '<span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Just now</span><span class="material-symbols-outlined text-[15px] text-light-on-surface-variant" title="Sent">done</span>';
+
+          wrapper.appendChild(bubble);
+          wrapper.appendChild(meta);
+          chatMessages.appendChild(wrapper);
+          composerInput.value = '';
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+      }
+    })();
+  </script>
+
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/nav-wiring.js"></script>
+<script src="assets/js/pages/interactions.js"></script>
+</body></html>
+
+

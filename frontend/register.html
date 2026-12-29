@@ -1,0 +1,272 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediConnect — Doctor Registration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Column: Registration Form -->
+    <main class="lg:col-span-7 flex flex-col justify-between px-gutter-lg sm:px-gutter-xl lg:px-section py-gutter-xl bg-light-surface-container-lowest">
+      <!-- Brand Header -->
+      <header class="w-full max-w-[560px] mx-auto flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#0F2942"></rect>
+            <path d="M16 7V25M7 16H25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="16" cy="7" r="2.2" fill="#0D9488"></circle>
+            <circle cx="25" cy="16" r="2.2" fill="#0D9488"></circle>
+            <circle cx="16" cy="25" r="2.2" fill="#3B82F6"></circle>
+            <circle cx="7" cy="16" r="2.2" fill="#3B82F6"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary-container tracking-tight">MediConnect</span>
+        </a>
+        <a href="login.html" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">Log in</a>
+      </header>
+
+      <!-- Registration Form Section -->
+      <section aria-labelledby="register-heading" class="w-full max-w-[560px] mx-auto my-gutter-xl">
+        <div class="mb-gutter-xl">
+          <h1 id="register-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Join the Medical Community</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-sm">Create your professional doctor profile on MediConnect.</p>
+        </div>
+
+        <form id="doctor-registration-form" action="../doctor-dashboard/DoctorDashboard.html" method="get" class="flex flex-col gap-gutter-xl">
+
+          <!-- Profile Photo Upload -->
+          <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-lg p-gutter-lg rounded-md border border-light-outline-variant/60 bg-light-surface-container-low/60">
+            <div id="avatar-preview-box" class="w-16 h-16 rounded-full bg-light-surface-container border border-light-outline-variant/80 flex items-center justify-center overflow-hidden shrink-0">
+              <span id="avatar-placeholder-icon" class="material-symbols-outlined text-[28px] text-light-on-surface-variant" aria-hidden="true">person</span>
+              <img id="avatar-preview-img" src="" alt="Uploaded profile photo preview" class="hidden w-full h-full object-cover object-top">
+            </div>
+            <div class="flex-1 min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Profile Photo</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Upload a clear, professional headshot (JPG or PNG, max 5 MB).</p>
+            </div>
+            <label for="profile-photo-input" class="shrink-0 cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Upload Photo</span>
+              <input id="profile-photo-input" type="file" name="profilePhoto" accept="image/*" class="sr-only">
+            </label>
+          </div>
+
+          <!-- Account Information -->
+          <fieldset class="flex flex-col gap-gutter-lg">
+            <legend data-design-text-token="title-md" class="font-headline text-title-md text-light-primary-container mb-gutter-md">Account Details</legend>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- Full Name -->
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Full name</span>
+                <input type="text" name="fullName" required="" autocomplete="name" placeholder="Narlapuram Jahnavi" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </label>
+
+              <!-- Professional Email -->
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Professional email address</span>
+                <input type="email" name="email" required="" autocomplete="email" placeholder="ananya.sharma@hospital.org" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- Password -->
+              <div class="flex flex-col gap-gutter-xs w-full">
+                <label for="reg-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+                <div class="relative flex items-center">
+                  <input id="reg-password" type="password" name="password" required="" autocomplete="new-password" placeholder="Minimum 8 characters" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-12 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  <button type="button" data-target="reg-password" aria-label="Show password" aria-pressed="false" class="toggle-pw-btn absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-primary-container hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Confirm Password -->
+              <div class="flex flex-col gap-gutter-xs w-full">
+                <label for="reg-confirm-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Confirm password</label>
+                <div class="relative flex items-center">
+                  <input id="reg-confirm-password" type="password" name="confirmPassword" required="" autocomplete="new-password" placeholder="Re-enter password" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-12 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  <button type="button" data-target="reg-confirm-password" aria-label="Show confirm password" aria-pressed="false" class="toggle-pw-btn absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-primary-container hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Clinical Credentials -->
+          <div class="flex flex-col gap-gutter-lg pt-gutter-lg border-t border-light-outline-variant/50">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-primary-container">Clinical Credentials</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- Medical Registration Number -->
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Medical registration number</span>
+                <input type="text" name="registrationNumber" required="" placeholder="e.g., MCI-48291" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </label>
+
+              <!-- Medical Specialty Dropdown -->
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Medical specialty</span>
+                <select name="specialty" required="" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  <option value="" disabled="" selected="">Select primary specialty</option>
+                  <option value="cardiology">Cardiology</option>
+                  <option value="neurology">Neurology</option>
+                  <option value="internal-medicine">Internal Medicine</option>
+                  <option value="orthopedics">Orthopedics</option>
+                  <option value="oncology">Medical Oncology</option>
+                  <option value="pulmonology">Pulmonology</option>
+                  <option value="endocrinology">Endocrinology</option>
+                  <option value="pediatrics">Pediatrics</option>
+                  <option value="general-surgery">General Surgery</option>
+                  <option value="dermatology">Dermatology</option>
+                  <option value="radiology">Radiology</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Hospital or Clinic Name -->
+            <label class="flex flex-col gap-gutter-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Hospital or clinic name</span>
+              <input type="text" name="hospital" required="" placeholder="e.g., Apollo Hospitals" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <!-- City and Country -->
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">City and country</span>
+                <input type="text" name="location" required="" placeholder="e.g., Bengaluru, India" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </label>
+
+              <!-- Years of Experience -->
+              <label class="flex flex-col gap-gutter-xs w-full">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Years of experience</span>
+                <input type="number" name="experienceYears" min="0" max="60" required="" placeholder="e.g., 12" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 tabular-nums">
+              </label>
+            </div>
+          </div>
+
+          <!-- Terms and Conditions -->
+          <label class="flex items-start gap-gutter-sm cursor-pointer select-none">
+            <input type="checkbox" name="terms" required="" class="mt-1 w-4 h-4 rounded-sm border-light-outline-variant text-light-primary-container focus:ring-soft-blue/30 shrink-0">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+              I agree to MediConnect’s
+              <a href="#terms" class="text-light-secondary hover:underline">Terms of Service</a>
+              and
+              <a href="#privacy" class="text-light-secondary hover:underline">Physician Privacy Policy</a>,
+              and confirm that my medical registration details are accurate.
+            </span>
+          </label>
+
+          <!-- Create Account Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue transition-colors duration-state-change ease-state-change shadow-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+          </button>
+
+          <!-- Existing User Login Link -->
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-center">
+            Already have a MediConnect profile?
+            <a href="login.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:text-light-secondary hover:underline ml-1">Log in</a>
+          </p>
+        </form>
+      </section>
+
+      <!-- Security Footer -->
+      <footer class="w-full max-w-[560px] mx-auto pt-gutter-lg border-t border-light-outline-variant/50 flex items-center justify-center gap-gutter-sm text-center">
+        <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Credentials are verified prior to clinical discussion access · TLS 1.3 encrypted
+        </p>
+      </footer>
+    </main>
+
+    <!-- Right Column: Sticky Healthcare Collaboration Visual -->
+    <aside aria-label="MediConnect Physician Network" class="hidden lg:flex lg:col-span-5 lg:sticky lg:top-0 lg:min-h-[1024px] relative bg-light-primary-container overflow-hidden" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <img src="assets/images/register/image_1.png" alt="Physicians collaborating over clinical guidelines in a modern hospital lounge" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/70 to-light-primary/15"></div>
+
+      <div class="relative z-10 mt-auto w-full p-section flex flex-col gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/15 border border-light-on-primary/20">
+          <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Exclusive to Licensed Physicians</span>
+        </div>
+
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary text-balance">
+          Build your clinical reputation across leading hospitals and specialties.
+        </h2>
+
+        <ul class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-on-primary/20">
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-teal-accent shrink-0" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">Peer-reviewed clinical discussions without noise</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-teal-accent shrink-0" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">Direct referrals and interdisciplinary networking</span>
+          </li>
+          <li class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-teal-accent shrink-0" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/90">Curated medical conferences and research updates</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      // Password visibility toggles
+      document.querySelectorAll('.toggle-pw-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var input = targetId ? document.getElementById(targetId) : null;
+          if (!input) return;
+          var isPassword = input.getAttribute('type') === 'password';
+          input.setAttribute('type', isPassword ? 'text' : 'password');
+          btn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          }
+        });
+      });
+
+      // Live profile photo preview
+      var photoInput = document.getElementById('profile-photo-input');
+      var previewImg = document.getElementById('avatar-preview-img');
+      var placeholderIcon = document.getElementById('avatar-placeholder-icon');
+      if (photoInput && previewImg && placeholderIcon) {
+        photoInput.addEventListener('change', function () {
+          var file = photoInput.files && photoInput.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            if (e.target && typeof e.target.result === 'string') {
+              previewImg.src = e.target.result;
+              previewImg.classList.remove('hidden');
+              placeholderIcon.classList.add('hidden');
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal="" aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe><script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/auth.js"></script>
+</body></html>
+
+

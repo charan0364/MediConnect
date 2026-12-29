@@ -1,0 +1,726 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediConnect — Edit Your Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Fixed Top Navigation Bar -->
+    <header class="fixed top-0 inset-x-0 z-40 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant/60 shadow-sm">
+      <div class="max-w-[1360px] mx-auto h-full px-gutter-lg lg:px-page-margin flex items-center justify-between gap-gutter-lg">
+
+        <!-- Brand & Global Search -->
+        <div class="flex items-center gap-gutter-xl flex-1 min-w-0">
+          <a href="index.html" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue rounded">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+              <rect width="32" height="32" rx="8" fill="#0F2942"></rect>
+              <path d="M16 7V25M7 16H25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+              <circle cx="16" cy="7" r="2.2" fill="#0D9488"></circle>
+              <circle cx="25" cy="16" r="2.2" fill="#0D9488"></circle>
+              <circle cx="16" cy="25" r="2.2" fill="#3B82F6"></circle>
+              <circle cx="7" cy="16" r="2.2" fill="#3B82F6"></circle>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary-container tracking-tight">MediConnect</span>
+          </a>
+
+          <!-- COMPONENT: input-field-search -->
+          <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative hidden sm:flex items-center w-full max-w-xs lg:max-w-md">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search doctors, specialties, hospitals</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search doctors, specialties, hospitals..." class="w-full rounded-full border border-light-outline-variant/80 bg-light-surface-container-low pl-10 pr-4 py-gutter-sm font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 transition-colors duration-state-change ease-state-change">
+          </label>
+        </div>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-sm h-full">
+          <a href="index.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="network.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">My Network</span>
+          </a>
+          <a href="find-doctors.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_search</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Find Doctors</span>
+          </a>
+          <a href="messages.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="2 unread messages" class="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Messages</span>
+          </a>
+          <a href="notifications.html" class="relative h-full px-gutter-md lg:px-gutter-lg flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant hover:text-light-primary-container border-b-2 border-transparent transition-colors duration-state-change ease-state-change">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-label="5 unread notifications" class="absolute -top-1.5 -right-2.5 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-secondary text-light-on-secondary tabular-nums">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">5</span>
+              </span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Notifications</span>
+          </a>
+        </nav>
+
+        <!-- Profile Avatar Dropdown & Mobile Menu Toggle -->
+        <div class="flex items-center gap-gutter-sm shrink-0 relative">
+          <button id="profile-menu-btn" type="button" aria-expanded="false" aria-haspopup="true" class="flex items-center gap-gutter-sm py-1 pl-1 pr-gutter-sm rounded-full border border-light-outline-variant/50 bg-light-surface-container-low/50 hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue transition-colors duration-state-change ease-state-change">
+            <!-- COMPONENT: avatar-image -->
+            <div data-component-id="avatar-image" data-component-type="avatar" data-component-variant="image" role="img" aria-label="Dr. Ananya Sharma" class="w-8 h-8 rounded-full overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low shrink-0">
+              <img src="assets/images/edit-profile/image_1.png" alt="Dr. Ananya Sharma" class="w-full h-full object-cover object-top">
+            </div>
+            <span data-design-text-token="label-md" class="hidden lg:inline font-label text-label-md text-light-on-surface">Dr. Ananya</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div id="profile-dropdown" hidden class="absolute right-0 top-12 w-60 bg-light-surface-container-lowest border border-light-outline-variant/80 rounded-md shadow-md py-gutter-xs z-50">
+            <div class="px-gutter-lg py-gutter-sm border-b border-light-outline-variant/40">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Dr. Ananya Sharma</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Cardiologist · Apollo Hospitals</p>
+            </div>
+            <a href="profile.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">person</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">View Profile</span>
+            </a>
+            <a href="index.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">home</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Home Feed</span>
+            </a>
+            <a href="notifications.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">notifications</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Notifications</span>
+            </a>
+          </div>
+
+          <button id="mobile-nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-nav-drawer" hidden class="md:hidden bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-lg py-gutter-md shadow-sm">
+        <div class="mb-gutter-md">
+          <label class="relative flex items-center w-full">
+            <span class="sr-only font-label text-label-md" data-design-text-token="label-md">Search doctors, specialties, hospitals</span>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search doctors, specialties, hospitals..." class="w-full rounded-full border border-light-outline-variant/80 bg-light-surface-container-low pl-9 pr-4 py-gutter-xs font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+          </label>
+        </div>
+        <nav aria-label="Mobile Navigation" class="grid grid-cols-5 gap-gutter-xs text-center">
+          <a href="index.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+          </a>
+          <a href="network.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Network</span>
+          </a>
+          <a href="find-doctors.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_search</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Doctors</span>
+          </a>
+          <a href="messages.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Messages</span>
+          </a>
+          <a href="notifications.html" class="flex flex-col items-center gap-1 py-gutter-xs rounded text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="w-full max-w-[1360px] mx-auto px-gutter-lg lg:px-page-margin pt-[88px] pb-section flex-1">
+
+      <!-- 2. PAGE HEADER -->
+      <section aria-labelledby="edit-profile-heading" class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div>
+          <h1 id="edit-profile-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Edit Your Profile</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-gutter-xs text-pretty">
+            Keep your professional information updated.
+          </p>
+        </div>
+
+        <a href="profile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change shrink-0 self-start sm:self-auto">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Back to Profile</span>
+        </a>
+      </section>
+
+      <!-- Save Confirmation Banner (Hidden by default) -->
+      <div id="profile-save-banner" hidden role="status" class="mb-gutter-xl flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded-md bg-success-surface border border-success/30 text-success">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <p id="profile-save-text" data-design-text-token="body-sm" class="font-body text-body-sm">Your professional profile changes have been saved.</p>
+        </div>
+        <button id="dismiss-save-banner" type="button" aria-label="Dismiss status message" class="p-1 rounded-full hover:bg-light-surface-container-lowest/60 transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Main Two-Column Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- LEFT COLUMN: Profile Management Form -->
+        <main class="lg:col-span-8 flex flex-col gap-gutter-xl min-w-0">
+
+          <!-- 3. PROFILE PHOTO & COVER IMAGE -->
+          <section aria-labelledby="appearance-heading" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md overflow-hidden shadow-sm">
+            <!-- Cover Image Preview -->
+            <div class="relative h-40 sm:h-48 bg-light-primary-container overflow-hidden">
+              <img id="cover-preview-img" src="assets/images/edit-profile/image_2.png" alt="Profile cover banner" class="w-full h-full object-cover">
+              <div class="absolute top-gutter-md right-gutter-md">
+                <button id="change-cover-btn" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant/70 text-light-primary-container hover:bg-soft-blue-surface shadow-sm transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">photo_camera</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Change Cover Image</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Profile Photo Controls -->
+            <div class="p-gutter-lg sm:p-gutter-xl">
+              <h2 id="appearance-heading" class="sr-only font-headline text-title-lg" data-design-text-token="title-lg">Profile Photo and Cover Image</h2>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg">
+                <div class="flex items-center gap-gutter-lg">
+                  <div id="profile-photo-preview" class="w-20 h-20 rounded-full overflow-hidden border-2 border-light-outline-variant/60 bg-soft-blue-surface flex items-center justify-center shrink-0">
+                    <img id="profile-photo-img" src="assets/images/edit-profile/image_1.png" alt="Dr. Ananya Sharma" class="w-full h-full object-cover object-top">
+                    <span id="profile-photo-initials" hidden data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-primary-container">AS</span>
+                  </div>
+                  <div>
+                    <p data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Profile Appearance</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5 text-pretty">
+                      Recommended: clear clinical or professional headshot (JPG or PNG, max 5 MB).
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+                  <button id="upload-photo-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Upload Photo</span>
+                  </button>
+                  <button id="remove-photo-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-gutter-sm rounded-full border border-light-outline-variant/70 bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Remove Photo</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. PERSONAL INFORMATION -->
+          <section aria-labelledby="personal-info-heading" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex items-center gap-gutter-sm pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-container" aria-hidden="true">person</span>
+              <h2 id="personal-info-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Personal Information</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <div>
+                <label for="full-name" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Full Name</label>
+                <input id="full-name" type="text" value="Dr. Ananya Sharma" placeholder="Enter your full name with title" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="prof-email" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Professional Email</label>
+                <input id="prof-email" type="email" value="ananya.sharma@apollohospitals.org" placeholder="name@hospital.org" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="phone-number" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Phone Number</label>
+                <input id="phone-number" type="tel" value="+91 98490 21450" placeholder="+91 98000 00000" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="city-location" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">City and Location</label>
+                <input id="city-location" type="text" value="Hyderabad, India" placeholder="City, Country" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="prof-headline" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Professional Headline</label>
+                <input id="prof-headline" type="text" value="Senior Interventional Cardiologist · Structural Heart &amp; Preventive Cardiology" placeholder="e.g., Senior Consultant Cardiologist at Apollo Hospitals" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. CLINICAL INFORMATION -->
+          <section aria-labelledby="clinical-info-heading" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex items-center gap-gutter-sm pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">medical_information</span>
+              <h2 id="clinical-info-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Clinical Information</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+              <div>
+                <label for="primary-specialty" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Primary Medical Specialty</label>
+                <select id="primary-specialty" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  <option value="Cardiology" selected>Cardiology</option>
+                  <option value="Neurology">Neurology</option>
+                  <option value="Orthopedics">Orthopedics</option>
+                  <option value="Pulmonology">Pulmonology</option>
+                  <option value="Oncology">Oncology</option>
+                  <option value="Internal Medicine">Internal Medicine</option>
+                  <option value="Pediatrics">Pediatrics</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="additional-specialties" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Additional Specialties</label>
+                <input id="additional-specialties" type="text" value="Interventional Cardiology, Echocardiography" placeholder="Comma-separated sub-specialties" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="med-reg-num" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Medical Registration Number</label>
+                <input id="med-reg-num" type="text" value="TSMC-48291" placeholder="e.g., TSMC-48291" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="years-exp" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Years of Experience</label>
+                <input id="years-exp" type="number" min="0" max="65" value="12" placeholder="12" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="current-hospital" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Current Hospital or Clinic</label>
+                <input id="current-hospital" type="text" value="Apollo Hospitals, Jubilee Hills" placeholder="Hospital or clinic name" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+
+              <div>
+                <label for="prof-designation" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Professional Designation</label>
+                <input id="prof-designation" type="text" value="Senior Consultant Cardiologist" placeholder="e.g., Attending Physician, Consultant" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-low/40 px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. EDUCATION -->
+          <section aria-labelledby="education-heading" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-container" aria-hidden="true">school</span>
+                <h2 id="education-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Education</h2>
+              </div>
+              <button id="add-education-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Add Education</span>
+              </button>
+            </header>
+
+            <div id="education-list" class="flex flex-col gap-gutter-lg">
+              <!-- Education Item 1 -->
+              <div class="education-entry p-gutter-lg rounded border border-light-outline-variant/60 bg-light-surface-container-low/40">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Medical Degree &amp; Fellowship</p>
+                  <button type="button" class="remove-entry-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Medical Degree</label>
+                    <input type="text" value="DM Cardiology" placeholder="e.g., MBBS, MD, DM" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">University or Institution</label>
+                    <input type="text" value="AIIMS, New Delhi" placeholder="University or medical college" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Graduation Year</label>
+                    <input type="text" value="2015" placeholder="YYYY" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Additional Qualifications</label>
+                    <input type="text" value="FACC, FSCAI" placeholder="e.g., FACC, MRCP" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Education Item 2 -->
+              <div class="education-entry p-gutter-lg rounded border border-light-outline-variant/60 bg-light-surface-container-low/40">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Postgraduate Residency</p>
+                  <button type="button" class="remove-entry-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Medical Degree</label>
+                    <input type="text" value="MD General Medicine" placeholder="e.g., MBBS, MD, DM" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">University or Institution</label>
+                    <input type="text" value="Christian Medical College (CMC), Vellore" placeholder="University or medical college" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Graduation Year</label>
+                    <input type="text" value="2012" placeholder="YYYY" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Additional Qualifications</label>
+                    <input type="text" value="Gold Medalist in Clinical Medicine" placeholder="Honors or certifications" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. PROFESSIONAL EXPERIENCE -->
+          <section aria-labelledby="experience-heading" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-light-primary-container" aria-hidden="true">work_history</span>
+                <h2 id="experience-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Professional Experience</h2>
+              </div>
+              <button id="add-experience-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Add Experience</span>
+              </button>
+            </header>
+
+            <div id="experience-list" class="flex flex-col gap-gutter-lg">
+              <!-- Experience Item 1 -->
+              <div class="experience-entry p-gutter-lg rounded border border-light-outline-variant/60 bg-light-surface-container-low/40">
+                <div class="flex items-center justify-between gap-gutter-md mb-gutter-md">
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Current Role</p>
+                  <button type="button" class="remove-entry-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Hospital or Organization</label>
+                    <input type="text" value="Apollo Hospitals, Jubilee Hills" placeholder="Hospital or institution name" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div>
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Job Title</label>
+                    <input type="text" value="Senior Consultant Cardiologist" placeholder="Role or clinical title" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Employment Duration</label>
+                    <input type="text" value="2019 – Present" placeholder="e.g., 2019 – Present" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Description of Responsibilities</label>
+                    <textarea rows="3" placeholder="Summarize clinical focus, procedures, and leadership responsibilities" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20">Lead interventional cardiology procedures including complex coronary angioplasty, structural heart interventions, and multidisciplinary heart failure clinics.</textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. ABOUT SECTION -->
+          <section aria-labelledby="about-heading" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex items-center gap-gutter-sm pb-gutter-md mb-gutter-lg border-b border-light-outline-variant/40">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-container" aria-hidden="true">description</span>
+              <h2 id="about-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">About &amp; Clinical Biography</h2>
+            </header>
+
+            <div>
+              <label for="bio-editor" class="sr-only font-label text-label-md" data-design-text-token="label-md">Professional biography</label>
+              <textarea id="bio-editor" rows="5" maxlength="1500" placeholder="Describe your clinical interests, research focus, and professional background..." class="w-full rounded-md border border-light-outline-variant/80 bg-light-surface-container-low/40 p-gutter-lg font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:bg-light-surface-container-lowest focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 resize-y">Senior Interventional Cardiologist with 12 years of clinical experience in complex coronary interventions, structural heart disease, and preventive cardiovascular care. Actively involved in multi-center clinical trials and postgraduate cardiology mentorship.</textarea>
+              <div class="flex items-center justify-between gap-gutter-md mt-gutter-xs">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  Visible at the top of your MediConnect professional profile.
+                </p>
+                <span id="bio-char-counter" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums shrink-0">236 / 1,500</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 9. PROFILE ACTIONS -->
+          <section aria-label="Profile Actions" class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <a href="profile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Cancel Changes</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm sm:justify-end">
+              <a href="profile.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-gutter-sm rounded-full border border-light-primary-container/30 bg-light-surface-container-lowest text-light-primary-container hover:bg-soft-blue-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Preview Profile</span>
+              </a>
+              <button id="save-changes-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-xl py-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-light-primary transition-colors duration-state-change ease-state-change shadow-sm">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Save Changes</span>
+              </button>
+            </div>
+          </section>
+
+        </main>
+
+        <!-- 10. RIGHT SIDEBAR: Completion, Checklist, Tips, Visibility -->
+        <aside aria-label="Profile Optimization" class="lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1 gap-gutter-xl items-start">
+
+          <!-- Profile Completion & Missing Checklist -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <div class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Profile Completion</h2>
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-secondary tabular-nums">88%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container overflow-hidden mb-gutter-lg" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100" aria-label="Profile completion percentage">
+              <div class="h-full rounded-full bg-light-secondary w-[88%]"></div>
+            </div>
+
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface mb-gutter-sm">Completion Checklist</p>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Profile photo &amp; cover banner</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Medical registration verified</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Education &amp; hospital experience</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-light-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Add ORCID / Research ID</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-light-outline shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm">Add fellowship publication links</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Tips for Improving Professional Visibility -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex items-center gap-gutter-sm mb-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">trending_up</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Improve Visibility</h2>
+            </header>
+            <ul class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5 shrink-0" aria-hidden="true">lightbulb</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Include sub-specialties in your headline so referring physicians can find you in Find Doctors.
+                </p>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] text-light-secondary mt-0.5 shrink-0" aria-hidden="true">lightbulb</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+                  Keep your current hospital affiliation and clinical focus updated for peer collaborations.
+                </p>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Profile Visibility Settings -->
+          <article class="md:col-span-2 lg:col-span-1 bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg sm:p-gutter-xl shadow-sm">
+            <header class="flex items-center gap-gutter-sm mb-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary-container" aria-hidden="true">visibility</span>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Profile Visibility Settings</h2>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty mb-gutter-md">
+              Control who can view your clinical profile and contact details.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-gutter-sm">
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer p-gutter-sm rounded bg-light-surface-container-low/50 border border-light-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Discoverable in Find Doctors</span>
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary-container focus:ring-soft-blue/30">
+              </label>
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer p-gutter-sm rounded bg-light-surface-container-low/50 border border-light-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Show Email to Connections</span>
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary-container focus:ring-soft-blue/30">
+              </label>
+              <label class="flex items-center justify-between gap-gutter-sm cursor-pointer p-gutter-sm rounded bg-light-surface-container-low/50 border border-light-outline-variant/40">
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Open to Clinical Collaborations</span>
+                <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary-container focus:ring-soft-blue/30">
+              </label>
+            </div>
+          </article>
+
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Profile dropdown & mobile drawer
+      const profileBtn = document.getElementById('profile-menu-btn');
+      const profileDropdown = document.getElementById('profile-dropdown');
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (mobileToggle && mobileDrawer) {
+        mobileToggle.addEventListener('click', function () {
+          const isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileToggle.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      document.addEventListener('click', function (e) {
+        if (profileDropdown && !profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
+          profileDropdown.setAttribute('hidden', '');
+          profileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Profile photo upload / remove demo
+      const photoImg = document.getElementById('profile-photo-img');
+      const photoInitials = document.getElementById('profile-photo-initials');
+      const uploadPhotoBtn = document.getElementById('upload-photo-btn');
+      const removePhotoBtn = document.getElementById('remove-photo-btn');
+
+      if (removePhotoBtn && photoImg && photoInitials) {
+        removePhotoBtn.addEventListener('click', function () {
+          photoImg.setAttribute('hidden', '');
+          photoInitials.removeAttribute('hidden');
+        });
+      }
+      if (uploadPhotoBtn && photoImg && photoInitials) {
+        uploadPhotoBtn.addEventListener('click', function () {
+          photoInitials.setAttribute('hidden', '');
+          photoImg.removeAttribute('hidden');
+        });
+      }
+
+      // Biography character counter
+      const bioEditor = document.getElementById('bio-editor');
+      const bioCounter = document.getElementById('bio-char-counter');
+      function updateBioCounter() {
+        if (!bioEditor || !bioCounter) return;
+        bioCounter.textContent = bioEditor.value.length.toLocaleString() + ' / 1,500';
+      }
+      updateBioCounter();
+      if (bioEditor) {
+        bioEditor.addEventListener('input', updateBioCounter);
+      }
+
+      // Dynamic Education & Experience remove / add
+      function bindRemoveButtons() {
+        document.querySelectorAll('.remove-entry-btn').forEach(function (btn) {
+          if (btn.dataset.bound === 'true') return;
+          btn.dataset.bound = 'true';
+          btn.addEventListener('click', function () {
+            const entry = btn.closest('.education-entry, .experience-entry');
+            if (entry) entry.remove();
+          });
+        });
+      }
+      bindRemoveButtons();
+
+      const addEduBtn = document.getElementById('add-education-btn');
+      const eduList = document.getElementById('education-list');
+      if (addEduBtn && eduList) {
+        addEduBtn.addEventListener('click', function () {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'education-entry p-gutter-lg rounded border border-light-outline-variant/60 bg-light-surface-container-low/40';
+          wrapper.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-md mb-gutter-md">' +
+            '<p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Education Entry</p>' +
+            '<button type="button" class="remove-entry-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors">' +
+            '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>' +
+            '</button></div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">' +
+            '<div><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Medical Degree</label>' +
+            '<input type="text" placeholder="e.g., MBBS, MD, DM" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '<div><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">University or Institution</label>' +
+            '<input type="text" placeholder="University or medical college" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '<div><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Graduation Year</label>' +
+            '<input type="text" placeholder="YYYY" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '<div><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Additional Qualifications</label>' +
+            '<input type="text" placeholder="Honors or certifications" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '</div>';
+          eduList.appendChild(wrapper);
+          bindRemoveButtons();
+        });
+      }
+
+      const addExpBtn = document.getElementById('add-experience-btn');
+      const expList = document.getElementById('experience-list');
+      if (addExpBtn && expList) {
+        addExpBtn.addEventListener('click', function () {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'experience-entry p-gutter-lg rounded border border-light-outline-variant/60 bg-light-surface-container-low/40';
+          wrapper.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-md mb-gutter-md">' +
+            '<p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">New Experience Entry</p>' +
+            '<button type="button" class="remove-entry-btn inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors">' +
+            '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_outline</span>' +
+            '<span data-design-text-token="label-sm" class="font-label text-label-sm">Remove</span>' +
+            '</button></div>' +
+            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">' +
+            '<div><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Hospital or Organization</label>' +
+            '<input type="text" placeholder="Hospital or institution name" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '<div><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Job Title</label>' +
+            '<input type="text" placeholder="Role or clinical title" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '<div class="sm:col-span-2"><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Employment Duration</label>' +
+            '<input type="text" placeholder="e.g., 2016 – 2019" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface tabular-nums focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20" /></div>' +
+            '<div class="sm:col-span-2"><label data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface mb-gutter-xs">Description of Responsibilities</label>' +
+            '<textarea rows="3" placeholder="Summarize clinical focus, procedures, and leadership responsibilities" class="w-full rounded border border-light-outline-variant/80 bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20"></textarea></div>' +
+            '</div>';
+          expList.appendChild(wrapper);
+          bindRemoveButtons();
+        });
+      }
+
+      // Save Changes banner
+      const saveChangesBtn = document.getElementById('save-changes-btn');
+      const saveBanner = document.getElementById('profile-save-banner');
+      const dismissBannerBtn = document.getElementById('dismiss-save-banner');
+      if (saveChangesBtn && saveBanner) {
+        saveChangesBtn.addEventListener('click', function () {
+          saveBanner.removeAttribute('hidden');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+      if (dismissBannerBtn && saveBanner) {
+        dismissBannerBtn.addEventListener('click', function () {
+          saveBanner.setAttribute('hidden', '');
+        });
+      }
+    })();
+  </script>
+
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/nav-wiring.js"></script>
+<script src="assets/js/pages/interactions.js"></script>
+</body></html>
+
+

@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediConnect — Doctor Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Column: Login Form -->
+    <main class="lg:col-span-6 flex flex-col justify-between px-gutter-lg sm:px-gutter-xl lg:px-section py-gutter-xl bg-light-surface-container-lowest">
+      <!-- Brand Header -->
+      <header class="w-full max-w-[440px] mx-auto">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <rect width="32" height="32" rx="8" fill="#0F2942"></rect>
+            <path d="M16 7V25M7 16H25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+            <circle cx="16" cy="7" r="2.2" fill="#0D9488"></circle>
+            <circle cx="25" cy="16" r="2.2" fill="#0D9488"></circle>
+            <circle cx="16" cy="25" r="2.2" fill="#3B82F6"></circle>
+            <circle cx="7" cy="16" r="2.2" fill="#3B82F6"></circle>
+          </svg>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-primary-container tracking-tight">MediConnect</span>
+        </a>
+      </header>
+
+      <!-- Centered Form Content -->
+      <section aria-labelledby="login-heading" class="w-full max-w-[440px] mx-auto my-section">
+        <div class="mb-gutter-xl">
+          <h1 id="login-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">Welcome Back, Doctor</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty mt-gutter-sm">Connect, collaborate and grow with the medical community.</p>
+        </div>
+
+        <form id="doctor-login-form" action="../doctor-dashboard/DoctorDashboard.html" method="get" class="flex flex-col gap-gutter-lg">
+          <!-- Email Address -->
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email address</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="dr.ananya.sharma@apollohospitals.org" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 transition-colors duration-state-change ease-state-change">
+          </label>
+
+          <!-- Password with Show/Hide -->
+          <!-- COMPONENT: input-field-text -->
+          <div data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+            <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Password</label>
+            <div class="relative flex items-center">
+              <input id="login-password" type="password" name="password" required autocomplete="current-password" placeholder="Enter your password" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-12 py-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/80 focus:border-light-secondary focus:outline-none focus:ring-2 focus:ring-soft-blue/20 transition-colors duration-state-change ease-state-change">
+              <button type="button" id="toggle-login-password" aria-label="Show password" aria-pressed="false" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant hover:text-light-primary-container hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember me & Forgot password -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer select-none">
+              <input type="checkbox" name="remember" class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary-container focus:ring-soft-blue/30">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Remember me</span>
+            </label>
+            <a href="#forgot-password" data-design-text-token="label-md" class="font-label text-label-md text-light-secondary hover:underline">Forgot password?</a>
+          </div>
+
+          <!-- Primary Login Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary-container text-light-on-primary-container hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue transition-colors duration-state-change ease-state-change shadow-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Log In to MediConnect</span>
+          </button>
+
+          <!-- Divider -->
+          <div class="relative flex items-center py-gutter-xs">
+            <div class="flex-grow border-t border-light-outline-variant/60"></div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-md bg-light-surface-container-lowest">or</span>
+            <div class="flex-grow border-t border-light-outline-variant/60"></div>
+          </div>
+
+          <!-- Google Sign-In Option -->
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-primary-container hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-blue transition-colors duration-state-change ease-state-change">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true" class="shrink-0">
+              <path d="M17.64 9.20455C17.64 8.56636 17.5827 7.95273 17.4764 7.36364H9V10.845H13.8436C13.635 11.97 13.0009 12.9232 12.0477 13.5614V15.8195H14.9564C16.6582 14.2527 17.64 11.9455 17.64 9.20455Z" fill="#4285F4"></path>
+              <path d="M9 18C11.43 18 13.4673 17.1941 14.9564 15.8195L12.0477 13.5614C11.2418 14.1014 10.2109 14.4205 9 14.4205C6.65591 14.4205 4.67182 12.8373 3.96409 10.71H0.957275V13.0418C2.43818 15.9832 5.48182 18 9 18Z" fill="#34A853"></path>
+              <path d="M3.96409 10.71C3.78409 10.17 3.68182 9.59318 3.68182 9C3.68182 8.40682 3.78409 7.83 3.96409 7.29V4.95818H0.957275C0.347727 6.17318 0 7.54773 0 9C0 10.4523 0.347727 11.8268 0.957275 13.0418L3.96409 10.71Z" fill="#FBBC05"></path>
+              <path d="M9 3.57955C10.3214 3.57955 11.5077 4.03364 12.4405 4.92545L15.0218 2.34409C13.4632 0.891818 11.4259 0 9 0C5.48182 0 2.43818 2.01682 0.957275 4.95818L3.96409 7.29C4.67182 5.16273 6.65591 3.57955 9 3.57955Z" fill="#EA4335"></path>
+            </svg>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue with Google</span>
+          </button>
+        </form>
+
+        <!-- Registration Link -->
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-center mt-gutter-xl">
+          New to MediConnect?
+          <a href="register.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary-container hover:text-light-secondary hover:underline ml-1">Create an account</a>
+        </p>
+      </section>
+
+      <!-- Security & Privacy Reassurance -->
+      <footer class="w-full max-w-[440px] mx-auto pt-gutter-lg border-t border-light-outline-variant/50 flex items-center justify-center gap-gutter-sm text-center">
+        <span class="material-symbols-outlined text-[18px] text-light-secondary shrink-0" aria-hidden="true">verified_user</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Verified physician network · End-to-end encrypted &amp; HIPAA-aligned privacy
+        </p>
+      </footer>
+    </main>
+
+    <!-- Right Column: Editorial Healthcare Collaboration Visual -->
+    <aside aria-label="MediConnect Physician Network" class="hidden lg:flex lg:col-span-6 relative bg-light-primary-container overflow-hidden min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <img src="assets/images/login/image_1.png" alt="Physicians collaborating over clinical guidelines in a modern hospital lounge" class="absolute inset-0 w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-t from-light-primary via-light-primary/65 to-light-primary/15"></div>
+
+      <div class="relative z-10 mt-auto w-full p-section flex flex-col gap-gutter-lg">
+        <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/15 border border-light-on-primary/20">
+          <span class="w-2 h-2 rounded-full bg-teal-accent"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-primary">Verified Physician Community</span>
+        </div>
+
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary text-balance max-w-lg">
+          Where clinicians share evidence, discuss complex cases, and advance care together.
+        </h2>
+
+        <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-on-primary/20 max-w-lg">
+          <div>
+            <p data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-primary tabular-nums">42,000+</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Verified Doctors</p>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-primary tabular-nums">68</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Medical Specialties</p>
+          </div>
+          <div>
+            <p data-design-text-token="title-lg" class="font-mono text-title-lg text-light-on-primary tabular-nums">1,200+</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Partner Hospitals</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('toggle-login-password');
+      var passwordInput = document.getElementById('login-password');
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          toggleBtn.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          var icon = toggleBtn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pages/auth.js"></script>
+</body></html>
+
+

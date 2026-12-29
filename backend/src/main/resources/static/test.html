@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>MediConnect test</h2>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
+  <button id="login">Login</button>
+  <pre id="result"></pre>
+
+  <script src="../api.js"></script>
+  <script>
+    document.getElementById("login").onclick = async () => {
+      const result = document.getElementById("result");
+      try {
+        const user = await api("/auth/login", "POST", {
+          email: document.getElementById("email").value,
+          password: document.getElementById("password").value
+        });
+        localStorage.setItem("token", user.token);
+        const profile = await api("/doctors/me");
+        result.textContent = JSON.stringify(profile, null, 2);
+      } catch (error) {
+        result.textContent = error.message;
+      }
+    };
+  </script>
+</body>
+</html>
