@@ -10,7 +10,55 @@ document.addEventListener('DOMContentLoaded', () => {
   initProfileDropdowns();
   initMobileMenus();
   initGlobalSearch();
+  initSignOut();
+  initUnavailableButtons();
+  showAccountName();
 });
+
+/* Buttons for features the backend does not have yet say so, instead of doing nothing or faking it. */
+function initUnavailableButtons() {
+  const page = window.location.pathname.split('/').pop().toLowerCase();
+  const rules = [
+    ['.attach-trigger', 'File uploads are not available yet.'],
+    ['#change-cover-btn, #upload-photo-btn, #remove-photo-btn, button[aria-label="Edit cover banner"]', 'Photo uploads are not available yet.'],
+    ['.connect-btn:not([data-live])', 'This is a sample doctor. Use Find Doctors to connect with real ones.'],
+    ['a[href^="#"]:not([href="#"])', 'This feature is not available yet.'],
+  ];
+  if (page === 'login.html') rules.push(['button[data-component-variant="secondary"]', 'Google sign-in is not available yet.']);
+  if (page === 'forgot-password.html') rules.push(['form button[type="submit"], #resend-otp-btn', 'Password recovery is not available yet.']);
+  if (page === 'messages.html') rules.push(['main button, form button', 'Messaging is not available yet. This page shows sample data.']);
+  if (page === 'notifications.html') rules.push(['#mark-all-read-btn, main button:not([data-filter])', 'Notifications are not available yet. This page shows sample data.']);
+
+  document.addEventListener('click', (event) => {
+    const rule = rules.find(([selector]) => event.target.closest(selector));
+    if (!rule) return;
+    event.preventDefault();
+    event.stopPropagation();
+    window.showToast(rule[1], 'warning');
+  }, true);
+}
+
+function initSignOut() {
+  const menu = document.getElementById('profile-dropdown');
+  if (!menu) return;
+  const link = document.createElement('a');
+  link.href = 'login.html';
+  link.className = 'flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm text-light-on-surface';
+  link.textContent = 'Sign out';
+  link.addEventListener('click', () => window.MediConnectAPI.auth.logout());
+  menu.appendChild(link);
+}
+
+async function showAccountName() {
+  const label = document.querySelector('#profile-menu-btn span:not(.material-symbols-outlined)');
+  if (!label || !window.MediConnectAPI?.getToken()) return;
+  try {
+    const me = await window.MediConnectAPI.doctors.getCurrentProfile();
+    label.textContent = me.fullName;
+  } catch (error) {
+    /* keep the default label */
+  }
+}
 
 function initToastContainer() {
   if (document.getElementById('mc-toast-container')) return;

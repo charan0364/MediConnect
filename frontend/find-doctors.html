@@ -959,9 +959,9 @@
           var cVer = card.getAttribute('data-verified') === 'true';
 
           if (q && name.indexOf(q) === -1 && cSpec.toLowerCase().indexOf(q) === -1) return false;
-          if (spec && cSpec !== spec) return false;
-          if (hosp && cHosp !== hosp) return false;
-          if (loc && cLoc !== loc) return false;
+          if (spec && cSpec.toLowerCase().indexOf(spec.toLowerCase()) === -1) return false;
+          if (hosp && cHosp.toLowerCase().indexOf(hosp.toLowerCase()) === -1) return false;
+          if (loc && cLoc.toLowerCase().indexOf(loc.split(',')[0].toLowerCase()) === -1) return false;
           if (cExp < minExp) return false;
           if (onlyVerified && !cVer) return false;
           return true;
@@ -1005,7 +1005,7 @@
       }
 
       window.mcSetDoctorResults = function (results) {
-        cards = results;
+        grid.replaceChildren.apply(grid, results); cards = results;
         showAll = true;
         applyFiltersAndSort();
       };

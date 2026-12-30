@@ -18,18 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Password visibility toggles
-  document.querySelectorAll('button').forEach((btn) => {
-    if (btn.textContent.toLowerCase().includes('visibility')) {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const container = btn.closest('div');
-        const input = container ? container.querySelector('input') : null;
-        if (!input) return;
-        input.type = input.type === 'password' ? 'text' : 'password';
-      });
-    }
-  });
+  document.querySelector('a[href="#forgot-password"]')?.setAttribute('href', 'forgot-password.html');
 
   // Form submission handlers
   const form = document.querySelector('form');
@@ -58,13 +47,26 @@ document.addEventListener('DOMContentLoaded', () => {
         const email = form.elements.namedItem('email')?.value?.trim();
         const password = form.elements.namedItem('password')?.value;
         const confirmPassword = form.elements.namedItem('confirmPassword')?.value;
-        const specialty = form.elements.namedItem('specialty')?.value?.trim();
+        const specialtyList = form.elements.namedItem('specialty');
+        const specialty = specialtyList?.value ? specialtyList.selectedOptions[0].textContent.trim() : '';
 
         if (password !== confirmPassword) {
           window.showToast?.('Passwords do not match.', 'warning');
           return;
         }
         await window.MediConnectAPI.auth.register({ email, password, fullName, specialty });
+        const field = (name) => form.elements.namedItem(name)?.value?.trim() || '';
+        const years = field('experienceYears');
+        try {
+          await window.MediConnectAPI.doctors.updateProfile({
+            fullName, specialty,
+            workplace: field('hospital'),
+            location: field('location'),
+            experience: years ? `${years} years` : '',
+          });
+        } catch (error) {
+          window.showToast?.('Account created. Add the rest in Edit Profile.', 'warning');
+        }
         window.showToast?.('Registration complete. Redirecting to dashboard...', 'success');
         setTimeout(() => {
           window.location.href = 'index.html';

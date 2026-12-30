@@ -26,6 +26,17 @@ public class ConnectionController {
         return connections.incoming(CurrentUser.id(jwt));
     }
 
+    @GetMapping("/sent")
+    public List<Connection> sent(@AuthenticationPrincipal Jwt jwt) {
+        return connections.sent(CurrentUser.id(jwt));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void remove(@AuthenticationPrincipal Jwt jwt, @PathVariable("id") Long id) {
+        connections.remove(CurrentUser.id(jwt), id);
+    }
+
     @PostMapping("/{doctorId}")
     @ResponseStatus(HttpStatus.CREATED)
     public Connection request(@AuthenticationPrincipal Jwt jwt, @PathVariable Long doctorId) {

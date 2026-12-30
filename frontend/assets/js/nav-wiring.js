@@ -37,8 +37,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Wire buttons that act as navigation triggers
   document.querySelectorAll('button').forEach((btn) => {
-    const text = btn.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
-    if (text.includes('start a post') || text === 'create post' || text === 'new post') {
+    // Ignore icon names such as "edit" when reading the button label
+    const copy = btn.cloneNode(true);
+    copy.querySelectorAll('.material-symbols-outlined').forEach((icon) => icon.remove());
+    const text = copy.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+    if (btn.id === 'composer-trigger' || text.startsWith('share an') || text === 'share research' || text.includes('start a post') || text === 'create post' || text === 'new post') {
       btn.addEventListener('click', () => {
         window.location.href = 'create-post.html';
       });

@@ -22,5 +22,7 @@ public interface ConnectionRepository extends JpaRepository<Connection, Long> {
             """)
     List<Connection> mine(@Param("me") Long me, @Param("status") Connection.Status status);
 
+    List<Connection> findByRequesterIdAndStatusOrderByIdDesc(Long requesterId, Connection.Status status);
+
     List<Connection> findByReceiverIdAndStatusOrderByIdDesc(Long receiverId, Connection.Status status);
 }

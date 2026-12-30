@@ -41,9 +41,112 @@ async function initDashboard() {
     }
 
     posts.forEach((post) => main.appendChild(createPostCard(post)));
+    initFeedFilters(posts, main);
   } catch (error) {
     showRequestError(error);
   }
+}
+
+function initFeedFilters(posts, main) {
+  const matches = {
+    'all feed': () => true,
+    cardiology: (post) => /cardio/i.test(`${post.specialty} ${post.content}`),
+    research: (post) => /research/i.test(post.content),
+  };
+  document.querySelectorAll('button').forEach((button) => {
+    const match = matches[button.textContent.trim().toLowerCase()];
+    if (!match) return;
+    button.addEventListener('click', () => {
+      main.querySelectorAll('article[data-post-id]').forEach((card, index) => {
+        card.hidden = !match(posts[index]);
+      });
+    });
+  });
+}
+
+function smallButton(label, onClick) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant';
+  button.textContent = label;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+      await onClick();
+    } catch (error) {
+      showRequestError(error);
+    } finally {
+      button.disabled = false;
+    }
+  });
+  return button;
+}
+
+async function copyLink(url) {
+  try {
+    await navigator.clipboard.writeText(url);
+    window.showToast?.('Link copied.', 'success');
+  } catch (error) {
+    window.prompt('Copy this link:', url);
+  }
+}
+
+function createCommentSection(post, onCountChange) {
+  const section = document.createElement('div');
+  section.className = 'comment-section mt-gutter-md flex flex-col gap-gutter-sm';
+  section.hidden = true;
+  const list = document.createElement('div');
+  const form = document.createElement('form');
+  form.className = 'flex gap-gutter-sm';
+  const input = document.createElement('input');
+  input.className = 'flex-1 rounded border border-light-outline-variant';
+  input.placeholder = 'Write a comment';
+  input.maxLength = 2000;
+  input.required = true;
+  const send = document.createElement('button');
+  send.type = 'submit';
+  send.className = 'px-gutter-md rounded bg-light-primary-container text-light-on-primary-container';
+  send.textContent = 'Send';
+  form.append(input, send);
+
+  const load = async () => {
+    const comments = await window.MediConnectAPI.posts.getComments(post.id);
+    const names = await Promise.all(comments.map((c) => window.MediConnectAPI.doctors.getById(c.authorId)));
+    list.replaceChildren(...comments.map((comment, index) => {
+      const row = document.createElement('div');
+      row.className = 'flex justify-between items-center gap-gutter-sm py-1';
+      const text = document.createElement('p');
+      text.textContent = `${names[index].fullName}: ${comment.content}`;
+      row.appendChild(text);
+      if (comment.authorId === window.MediConnectAPI.getUserId()) {
+        row.appendChild(smallButton('Remove', async () => {
+          await window.MediConnectAPI.posts.removeComment(comment.id);
+          onCountChange(-1);
+          await load();
+        }));
+      }
+      return row;
+    }));
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const content = input.value.trim();
+    if (!content) return;
+    send.disabled = true;
+    try {
+      await window.MediConnectAPI.posts.addComment(post.id, content);
+      input.value = '';
+      onCountChange(1);
+      await load();
+    } catch (error) {
+      showRequestError(error);
+    } finally {
+      send.disabled = false;
+    }
+  });
+  section.append(list, form);
+  return { section, load };
 }
 
 function createPostCard(post) {
@@ -94,7 +197,26 @@ function createPostCard(post) {
   });
 
   footer.appendChild(likeButton);
-  card.append(header, content, footer);
+
+  let commentButton;
+  const comments = createCommentSection(post, (change) => {
+    post.commentCount += change;
+    commentButton.textContent = `Comment (${post.commentCount})`;
+  });
+  commentButton = smallButton(`Comment (${post.commentCount})`, async () => {
+    comments.section.hidden = !comments.section.hidden;
+    if (!comments.section.hidden) await comments.load();
+  });
+  const profileUrl = new URL(`profile.html?id=${post.authorId}`, window.location.href).href;
+  footer.append(commentButton, smallButton('Share', () => copyLink(profileUrl)));
+  if (post.authorId === window.MediConnectAPI.getUserId()) {
+    footer.appendChild(smallButton('Delete', async () => {
+      if (!window.confirm('Delete this post?')) return;
+      await window.MediConnectAPI.posts.remove(post.id);
+      card.remove();
+    }));
+  }
+  card.append(header, content, footer, comments.section);
   return card;
 }
 
@@ -115,7 +237,7 @@ function initFindDoctors() {
       const doctors = await window.MediConnectAPI.doctors.search({
         name: nameInput?.value.trim() || '',
         specialty: specialtySelect?.value || '',
-        location: locationSelect?.value || '',
+        location: (locationSelect?.value || '').split(',')[0],
       });
       window.mcSetDoctorResults?.(doctors.map(createDoctorCard));
     } catch (error) {
@@ -130,6 +252,10 @@ function initFindDoctors() {
   [nameInput, specialtySelect, locationSelect].forEach((control) => {
     control?.addEventListener('input', scheduleSearch);
     control?.addEventListener('change', scheduleSearch);
+  });
+  // These buttons change the filters from code, so search again afterwards
+  document.querySelectorAll('.quick-specialty-btn, #clear-filters-btn, #empty-clear-btn').forEach((button) => {
+    button.addEventListener('click', scheduleSearch);
   });
   search();
 }
@@ -171,6 +297,7 @@ function createDoctorCard(doctor) {
   profileLink.textContent = 'View Profile';
   const connectButton = document.createElement('button');
   connectButton.type = 'button';
+  connectButton.dataset.live = 'true';
   connectButton.className = 'connect-btn flex-1 text-light-primary-container';
   connectButton.textContent = 'Connect';
   connectButton.addEventListener('click', async () => {
@@ -190,83 +317,71 @@ function createDoctorCard(doctor) {
   return card;
 }
 
+// Remember each list the first time, so it can be refilled even when it is empty
+const networkLists = {};
+function networkList(panel, cardClass) {
+  networkLists[panel] ||= document.querySelector(`#${panel} .${cardClass}`)?.parentElement;
+  return networkLists[panel];
+}
+
+function fillList(list, cards, emptyText) {
+  if (!list) return;
+  if (cards.length) {
+    list.replaceChildren(...cards);
+    return;
+  }
+  const empty = document.createElement('p');
+  empty.className = 'text-light-on-surface-variant';
+  empty.textContent = emptyText;
+  list.replaceChildren(empty);
+}
+
 async function initNetwork() {
   if (!requireLogin()) return;
+  const { network, doctors } = window.MediConnectAPI;
+  const myId = window.MediConnectAPI.getUserId();
 
   try {
-    const [connections, invitations, me, doctors] = await Promise.all([
-      window.MediConnectAPI.network.getConnections(),
-      window.MediConnectAPI.network.getInvitations(),
-      window.MediConnectAPI.doctors.getCurrentProfile(),
-      window.MediConnectAPI.doctors.search(),
+    const [connections, invitations, sent, directory] = await Promise.all([
+      network.getConnections(),
+      network.getInvitations(),
+      network.getSent(),
+      doctors.search(),
     ]);
-    const connectedIds = new Set(
-      connections.flatMap((connection) => [connection.requesterId, connection.receiverId])
-    );
-    const pendingIds = new Set(
-      invitations.flatMap((invitation) => [invitation.requesterId, invitation.receiverId])
-    );
-    const suggestions = doctors.filter(
-      (doctor) =>
-        doctor.userId !== me.userId &&
-        !connectedIds.has(doctor.userId) &&
-        !pendingIds.has(doctor.userId)
-    );
-    const connectionIds = connections.map((connection) =>
-      connection.requesterId === me.userId ? connection.receiverId : connection.requesterId
-    );
-    const connectionProfiles = await Promise.all(
-      connectionIds.map((id) => window.MediConnectAPI.doctors.getById(id))
-    );
-    const invitationProfiles = await Promise.all(
-      invitations.map((invitation) => window.MediConnectAPI.doctors.getById(invitation.requesterId))
+    const otherId = (c) => (c.requesterId === myId ? c.receiverId : c.requesterId);
+    const withProfiles = (list) =>
+      Promise.all(list.map(async (c) => [c, await doctors.getById(otherId(c))]));
+    const [accepted, received, waiting] = await Promise.all(
+      [connections, invitations, sent].map(withProfiles)
     );
 
-    const connectionCards = document.querySelectorAll('#panel-all .connection-card');
-    const connectionList = connectionCards[0]?.parentElement;
-    if (connectionList) {
-      connectionList.replaceChildren(...connectionProfiles.map(createConnectionCard));
-      setNetworkCount('badge-all', connectionProfiles.length);
-      setNetworkCount('stat-total-connections', connectionProfiles.length);
-      const headerCount = document.getElementById('header-connections-count');
-      if (headerCount) headerCount.textContent = `${connectionProfiles.length} total connections`;
-    }
+    fillList(networkList('panel-all', 'connection-card'),
+      accepted.map(([c, profile]) => createConnectionCard(profile, c, 'Remove Connection')),
+      'You have no connections yet.');
+    fillList(networkList('panel-received', 'received-card'),
+      received.map(([c, profile]) => createInvitationCard(c, profile)),
+      'No requests waiting for you.');
+    fillList(networkList('panel-sent', 'sent-card'),
+      waiting.map(([c, profile]) => createConnectionCard(profile, c, 'Cancel Request')),
+      'You have no pending sent requests.');
 
-    const invitationCards = document.querySelectorAll('#panel-received .received-card');
-    const invitationList = invitationCards[0]?.parentElement;
-    if (invitationList) {
-      invitationList.replaceChildren(
-        ...invitations.map((invitation, index) =>
-          createInvitationCard(invitation, invitationProfiles[index])
-        )
-      );
-      setNetworkCount('badge-received', invitations.length);
-      setNetworkCount('received-summary-count', invitations.length);
-      setNetworkCount('stat-pending-requests', invitations.length);
-      const detail = document.getElementById('stat-pending-detail');
-      if (detail) detail.textContent = `${invitations.length} received`;
-    }
+    const taken = new Set([...connections, ...invitations, ...sent].map(otherId));
+    const suggestions = directory.filter((d) => d.userId !== myId && !taken.has(d.userId));
+    fillList(document.querySelector('#panel-suggestions > .grid'),
+      suggestions.map(createDoctorCard), 'No new doctors to suggest.');
 
-    const sentCards = document.querySelectorAll('#panel-sent .sent-card');
-    const sentList = sentCards[0]?.parentElement;
-    if (sentList) {
-      const unavailable = document.createElement('p');
-      unavailable.className = 'text-light-on-surface-variant';
-      unavailable.textContent = 'Sent request history is not available from the backend yet.';
-      sentList.replaceChildren(unavailable);
-      setNetworkCount('badge-sent', 0);
-      setNetworkCount('sent-summary-count', 0);
-    }
-
-    const suggestionList = document.querySelector('#panel-suggestions > .grid');
-    if (suggestionList) {
-      suggestionList.replaceChildren(...suggestions.map(createDoctorCard));
-      setNetworkCount('badge-suggestions', suggestions.length);
-      const description = document.querySelector('#panel-suggestions > div > p');
-      if (description) {
-        description.textContent = 'Doctors available in the directory who are not already connected to you.';
-      }
-    }
+    setNetworkCount('badge-all', accepted.length);
+    setNetworkCount('stat-total-connections', accepted.length);
+    setNetworkCount('badge-received', received.length);
+    setNetworkCount('received-summary-count', received.length);
+    setNetworkCount('badge-sent', waiting.length);
+    setNetworkCount('sent-summary-count', waiting.length);
+    setNetworkCount('badge-suggestions', suggestions.length);
+    setNetworkCount('stat-pending-requests', received.length + waiting.length);
+    const header = document.getElementById('header-connections-count');
+    if (header) header.textContent = `${accepted.length} total connections`;
+    const detail = document.getElementById('stat-pending-detail');
+    if (detail) detail.textContent = `${received.length} received · ${waiting.length} sent`;
   } catch (error) {
     showRequestError(error);
   }
@@ -277,7 +392,7 @@ function setNetworkCount(id, count) {
   if (element) element.textContent = String(count);
 }
 
-function createConnectionCard(profile) {
+function createConnectionCard(profile, connection, actionLabel) {
   const card = document.createElement('article');
   card.className =
     'connection-card bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-md p-gutter-lg shadow-sm';
@@ -289,11 +404,17 @@ function createConnectionCard(profile) {
   details.textContent = [profile.specialty, profile.workplace, profile.location]
     .filter(Boolean)
     .join(' · ');
+  const actions = document.createElement('div');
+  actions.className = 'flex items-center gap-gutter-md mt-gutter-md';
   const profileLink = document.createElement('a');
-  profileLink.className = 'inline-block mt-gutter-md text-light-primary-container';
+  profileLink.className = 'text-light-primary-container';
   profileLink.href = `profile.html?id=${encodeURIComponent(profile.userId)}`;
   profileLink.textContent = 'View Profile';
-  card.append(name, details, profileLink);
+  actions.append(profileLink, smallButton(actionLabel, async () => {
+    await window.MediConnectAPI.network.remove(connection.id);
+    await initNetwork();
+  }));
+  card.append(name, details, actions);
   return card;
 }
 
@@ -332,22 +453,7 @@ function createInvitationCard(invitation, profile) {
       } else {
         await window.MediConnectAPI.network.rejectRequest(invitation.id);
       }
-      card.remove();
-      const remaining = document.querySelectorAll('#panel-received .received-card').length;
-      setNetworkCount('badge-received', remaining);
-      setNetworkCount('received-summary-count', remaining);
-      setNetworkCount('stat-pending-requests', remaining);
-      const detail = document.getElementById('stat-pending-detail');
-      if (detail) detail.textContent = `${remaining} received`;
-      if (answer) {
-        const connectionList = document.querySelector('#panel-all .connection-card')?.parentElement;
-        if (connectionList) connectionList.appendChild(createConnectionCard(profile));
-        const total = document.querySelectorAll('#panel-all .connection-card').length;
-        setNetworkCount('badge-all', total);
-        setNetworkCount('stat-total-connections', total);
-        const header = document.getElementById('header-connections-count');
-        if (header) header.textContent = `${total} total connections`;
-      }
+      await initNetwork();
       window.showToast?.(answer ? 'Connection accepted.' : 'Request declined.', 'success');
     } catch (error) {
       accept.disabled = false;
@@ -374,14 +480,29 @@ async function initProfile() {
     const name = main?.querySelector('h1');
     if (name) name.textContent = profile.fullName;
     const article = main?.querySelector('article');
-    const headline = article?.querySelector('.text-light-primary-container');
+    const headline = article?.querySelector('p.text-light-primary-container');
     if (headline) {
       headline.textContent = [profile.specialty, profile.workplace].filter(Boolean).join(' · ');
     }
-    const locationText = article?.querySelector('.material-symbols-outlined + span');
-    if (locationText) locationText.textContent = profile.location || 'Location not provided';
+    // Find each line by its icon, so button labels are never overwritten
+    const lines = { location_on: profile.location || 'Location not provided', work_history: profile.experience || 'Experience not provided' };
+    article?.querySelectorAll('.material-symbols-outlined').forEach((icon) => {
+      const value = lines[icon.textContent.trim()];
+      if (value && icon.nextElementSibling) icon.nextElementSibling.textContent = value;
+      if (icon.textContent.trim() === 'group') icon.parentElement.hidden = true;
+    });
     const about = main?.querySelector('#about-heading + p');
     if (about) about.textContent = profile.education || 'No biography has been added yet.';
+
+    const own = profile.userId === window.MediConnectAPI.getUserId();
+    document.querySelectorAll('main button').forEach((button) => {
+      const label = button.textContent;
+      if (!own && label.includes('Edit Profile')) button.hidden = true;
+      if (label.includes('Share Profile')) {
+        const url = new URL(`profile.html?id=${profile.userId}`, window.location.href).href;
+        button.addEventListener('click', () => copyLink(url));
+      }
+    });
   } catch (error) {
     showRequestError(error);
   }
@@ -391,6 +512,19 @@ function initCreatePost() {
   const editor = document.getElementById('post-editor');
   const publishButton = document.getElementById('publish-post-btn');
   if (!publishButton || !editor) return;
+
+  document.querySelectorAll('.attachment-card, [data-preview-attach-id]').forEach((el) => el.remove());
+  editor.maxLength = 3000;
+  const draft = localStorage.getItem('postDraft');
+  if (draft) {
+    editor.value = draft;
+    editor.dispatchEvent(new Event('input'));
+  }
+  document.getElementById('save-draft-btn')?.addEventListener('click', (event) => {
+    event.stopImmediatePropagation();
+    localStorage.setItem('postDraft', editor.value);
+    window.showToast?.('Draft saved in this browser.', 'success');
+  }, true);
 
   publishButton.addEventListener('click', async (event) => {
     event.preventDefault();
@@ -405,6 +539,7 @@ function initCreatePost() {
     publishButton.disabled = true;
     try {
       await window.MediConnectAPI.posts.create({ content });
+      localStorage.removeItem('postDraft');
       window.showToast?.('Post published to your medical network.', 'success');
       window.location.href = 'index.html';
     } catch (error) {
@@ -431,12 +566,16 @@ async function initEditProfile() {
 
   try {
     const profile = await window.MediConnectAPI.doctors.getCurrentProfile();
+    ['full-name', 'city-location', 'current-hospital', 'bio-editor'].forEach((id) => { byId(id).value = ''; });
     if (profile.fullName) byId('full-name').value = profile.fullName;
-    if (profile.specialty) byId('primary-specialty').value = profile.specialty;
+    if (profile.specialty) selectSpecialty(byId('primary-specialty'), profile.specialty);
     if (profile.location) byId('city-location').value = profile.location;
     if (profile.workplace) byId('current-hospital').value = profile.workplace;
     if (profile.education) byId('bio-editor').value = profile.education;
-    if (profile.experience) byId('prof-headline').value = profile.experience;
+    // Experience is stored as "8 years · headline"; split it back into the two boxes
+    const [, years, headline] = (profile.experience || '').match(/^(?:(\d+) years(?: · )?)?(.*)$/s);
+    byId('years-exp').value = years || '';
+    byId('prof-headline').value = headline;
   } catch (error) {
     showRequestError(error);
     return;
@@ -472,4 +611,14 @@ async function initEditProfile() {
       saveButton.disabled = false;
     }
   }, true);
+}
+
+function selectSpecialty(select, specialty) {
+  const wanted = specialty.toLowerCase();
+  let option = [...select.options].find((o) => o.text.trim().toLowerCase() === wanted);
+  if (!option) {
+    option = new Option(specialty, specialty);
+    select.add(option);
+  }
+  option.selected = true;
 }

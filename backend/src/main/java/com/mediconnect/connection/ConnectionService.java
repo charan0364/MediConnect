@@ -49,6 +49,21 @@ public class ConnectionService {
         return connection;
     }
 
+    public List<Connection> sent(Long me) {
+        return connections.findByRequesterIdAndStatusOrderByIdDesc(me, Connection.Status.PENDING);
+    }
+
+    /** Removes a connection or cancels a request. Only the two doctors involved may do this. */
+    @Transactional
+    public void remove(Long me, Long connectionId) {
+        Connection connection = connections.findById(connectionId)
+                .orElseThrow(() -> Errors.notFound("Connection not found"));
+        if (!connection.getRequesterId().equals(me) && !connection.getReceiverId().equals(me)) {
+            throw Errors.forbidden("This is not your connection");
+        }
+        connections.delete(connection);
+    }
+
     public List<Connection> accepted(Long me) {
         return connections.mine(me, Connection.Status.ACCEPTED);
     }
