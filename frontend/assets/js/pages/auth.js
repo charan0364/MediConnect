@@ -67,6 +67,14 @@ document.addEventListener('DOMContentLoaded', () => {
         } catch (error) {
           window.showToast?.('Account created. Add the rest in Edit Profile.', 'warning');
         }
+        const photoFile = form.elements.namedItem('profilePhoto')?.files?.[0];
+        if (photoFile) {
+          try {
+            await window.MediConnectAPI.doctors.updatePhoto(await window.MC_uploadImage(photoFile));
+          } catch (error) {
+            window.showToast?.('Account created, but the photo was not saved. Add it in Edit Profile.', 'warning');
+          }
+        }
         window.showToast?.('Registration complete. Redirecting to dashboard...', 'success');
         setTimeout(() => {
           window.location.href = 'index.html';

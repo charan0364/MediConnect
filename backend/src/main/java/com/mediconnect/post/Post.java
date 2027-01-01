@@ -11,14 +11,16 @@ public class Post {
     private Long id;
     private Long authorId;
     private String content;
+    private String imageKey;
     private Instant createdAt;
     private Instant updatedAt;
 
     protected Post() {}
 
-    public Post(Long authorId, String content) {
+    public Post(Long authorId, String content, String imageKey) {
         this.authorId = authorId;
         this.content = content;
+        this.imageKey = imageKey;
         this.createdAt = Instant.now();
         this.updatedAt = this.createdAt;
     }

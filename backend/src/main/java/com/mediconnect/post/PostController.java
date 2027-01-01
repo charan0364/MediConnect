@@ -30,7 +30,7 @@ public class PostController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public PostResponse create(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody PostRequest request) {
-        return posts.create(CurrentUser.id(jwt), request.content());
+        return posts.create(CurrentUser.id(jwt), request.content(), request.imageKey());
     }
 
     @PutMapping("/{id}")

@@ -2,6 +2,7 @@ package com.mediconnect.post;
 
 import com.mediconnect.common.Errors;
 import com.mediconnect.common.Paging;
+import com.mediconnect.media.MediaService;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,7 +12,10 @@ public class PostService {
     private final PostRepository posts;
     private final PostLikeRepository likes;
 
-    public PostService(PostRepository posts, PostLikeRepository likes) {
+    private final MediaService media;
+
+    public PostService(PostRepository posts, PostLikeRepository likes, MediaService media) {
+        this.media = media;
         this.posts = posts;
         this.likes = likes;
     }
@@ -24,8 +28,12 @@ public class PostService {
         return posts.view(id, me).orElseThrow(() -> Errors.notFound("Post not found"));
     }
 
-    public PostResponse create(Long me, String content) {
-        Post post = posts.save(new Post(me, content));
+    public PostResponse create(Long me, String content, String imageKey) {
+        String image = (imageKey == null || imageKey.isEmpty()) ? null : imageKey;
+        if (image != null) {
+            media.requireOwner(image, me);
+        }
+        Post post = posts.save(new Post(me, content, image));
         return view(post.getId(), me);
     }
 

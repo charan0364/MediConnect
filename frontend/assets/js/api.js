@@ -11,7 +11,8 @@ function clearSession() {
 }
 
 async function api(path, method = "GET", body) {
-    const headers = { "Content-Type": "application/json" };
+    const isFile = body instanceof Blob;
+    const headers = { "Content-Type": isFile ? body.type : "application/json" };
     const token = localStorage.getItem("token");
     if (token && !path.startsWith("/auth/")) {
         headers["Authorization"] = "Bearer " + token;
@@ -19,7 +20,7 @@ async function api(path, method = "GET", body) {
 
     let response;
     try {
-        response = await fetch(API + path, { method, headers, body: body ? JSON.stringify(body) : undefined });
+        response = await fetch(API + path, { method, headers, body: isFile ? body : body ? JSON.stringify(body) : undefined });
     } catch (e) {
         throw new Error("Cannot reach the backend. Check that it is running.");
     }
@@ -32,7 +33,11 @@ async function api(path, method = "GET", body) {
 
     const text = await response.text();
     let data = null;
-    try { data = text ? JSON.parse(text) : null; } catch (e) { data = null; }
+    // Saved pictures come back as "/api/files/..."; point them at the backend
+    const picture = (key, value) =>
+        ["photo", "banner", "authorPhoto"].includes(key) && typeof value === "string" && value.startsWith("/api/")
+            ? API + value.slice(4) : value;
+    try { data = text ? JSON.parse(text, picture) : null; } catch (e) { data = null; }
 
     if (!response.ok) {
         const fields = data?.errors
@@ -49,6 +54,48 @@ async function startSession(path, payload) {
     localStorage.setItem("userId", result.userId);
     return result;
 }
+
+// The picture everyone gets until they add their own
+window.MC_DEFAULT_AVATAR = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+    '<rect width="64" height="64" fill="#dbe3ec"/>' +
+    '<circle cx="32" cy="25" r="12" fill="#7d8da1"/>' +
+    '<path d="M10 62c2-15 11-21 22-21s20 6 22 21z" fill="#7d8da1"/></svg>');
+
+// The banner everyone gets until they add their own
+window.MC_DEFAULT_BANNER = "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice">' +
+    '<rect width="800" height="200" fill="#12395f"/>' +
+    '<circle cx="660" cy="40" r="150" fill="#1b5380"/><circle cx="760" cy="190" r="110" fill="#1f7a80"/></svg>');
+
+window.MC_fileUrl = (key) => `${API}/files/${key}`;
+
+/* Shrinks a chosen picture before upload. square: crop to the middle. max: longest side in pixels. */
+window.MC_resizePhoto = async function (file, { square = true, max = 512 } = {}) {
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+        throw new Error("Choose a JPG or PNG picture.");
+    }
+    const image = await createImageBitmap(file);
+    const crop = Math.min(image.width, image.height);
+    const width = square ? crop : image.width;
+    const height = square ? crop : image.height;
+    const scale = Math.min(1, max / Math.max(width, height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const context = canvas.getContext("2d");
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, (image.width - width) / 2, (image.height - height) / 2, width, height,
+        0, 0, canvas.width, canvas.height);
+    return new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
+};
+
+/* Resizes and uploads a picture, and returns the key the backend gave it. */
+window.MC_uploadImage = async function (file, options) {
+    const result = await api("/media", "POST", await window.MC_resizePhoto(file, options));
+    return result.key;
+};
 
 window.MediConnectAPI = {
     getToken: () => localStorage.getItem("token"),
@@ -71,7 +118,9 @@ window.MediConnectAPI = {
         search: (filters = {}) => api("/doctors?" + new URLSearchParams(filters)),
         getById: (id) => api(`/doctors/${encodeURIComponent(id)}`),
         getCurrentProfile: () => api("/doctors/me"),
-        updateProfile: (payload) => api("/doctors/me", "PUT", payload)
+        updateProfile: (payload) => api("/doctors/me", "PUT", payload),
+        updatePhoto: (key) => api("/doctors/me/photo", "PUT", { key }),
+        updateBanner: (key) => api("/doctors/me/banner", "PUT", { key })
     },
     network: {
         getConnections: () => api("/connections"),

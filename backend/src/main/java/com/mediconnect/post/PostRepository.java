@@ -15,7 +15,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
                 p.id, p.authorId, d.fullName, d.specialty, p.content, p.createdAt, p.updatedAt,
                 (select count(l) from PostLike l where l.postId = p.id),
                 (select count(c) from Comment c where c.postId = p.id),
-                (select count(m) from PostLike m where m.postId = p.id and m.userId = :me))
+                (select count(m) from PostLike m where m.postId = p.id and m.userId = :me),
+                p.imageKey, d.photo)
             from Post p join DoctorProfile d on d.userId = p.authorId
             """;
 

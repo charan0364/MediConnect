@@ -23,8 +23,39 @@ function requireLogin() {
   return false;
 }
 
+/* The card beside the feed shows the logged-in doctor, not the sample one. */
+async function initSideCard() {
+  const progress = document.querySelector('[role="progressbar"]');
+  const card = progress?.closest('article');
+  if (!card) return;
+  progress.parentElement.hidden = true; // sample "85% complete"
+  card.querySelector('[title="Verified Physician"]')?.remove();
+  const [specialty, workplace] = card.querySelectorAll('p');
+  specialty.textContent = '';
+  workplace.textContent = '';
+  const cover = card.firstElementChild;
+  const banner = (url) => {
+    cover.style.background = `url("${url || window.MC_DEFAULT_BANNER}") center / cover`;
+  };
+  banner(null);
+
+  const counts = [...document.querySelectorAll('nav[aria-label="Profile Shortcuts"] a span.tabular-nums')];
+  counts.forEach((count) => { count.textContent = ''; });
+  try {
+    const me = await window.MediConnectAPI.doctors.getCurrentProfile();
+    specialty.textContent = me.specialty;
+    workplace.textContent = me.workplace || 'Add your workplace';
+    banner(me.banner);
+    const connections = await window.MediConnectAPI.network.getConnections();
+    if (counts[0]) counts[0].textContent = String(connections.length);
+  } catch (error) {
+    showRequestError(error);
+  }
+}
+
 async function initDashboard() {
   if (!requireLogin()) return;
+  initSideCard();
 
   try {
     const posts = await window.MediConnectAPI.posts.getFeed();
@@ -117,7 +148,8 @@ function createCommentSection(post, onCountChange) {
       row.className = 'flex justify-between items-center gap-gutter-sm py-1';
       const text = document.createElement('p');
       text.textContent = `${names[index].fullName}: ${comment.content}`;
-      row.appendChild(text);
+      text.style.flex = '1';
+      row.append(picture(names[index].photo, 28), text);
       if (comment.authorId === window.MediConnectAPI.getUserId()) {
         row.appendChild(smallButton('Remove', async () => {
           await window.MediConnectAPI.posts.removeComment(comment.id);
@@ -149,6 +181,188 @@ function createCommentSection(post, onCountChange) {
   return { section, load };
 }
 
+/*
+ * Links inside a post are saved as plain text:
+ *   @[Ben Das](doctor:12)          a colleague, opens their profile
+ *   #[Apollo Hospitals](hospital)  a hospital, opens the doctors who work there
+ *   https://...                    a website, opens in a new tab
+ * Everything is built as text and link elements, never as HTML, so a post cannot inject code.
+ */
+const LINK_PATTERN = /@\[([^\]\n]+)\]\(doctor:(\d+)\)|#\[([^\]\n]+)\]\(hospital\)|\bhttps?:\/\/[^\s<>"]+/g;
+
+function richText(text, newTab = false) {
+  const result = document.createDocumentFragment();
+  let end = 0;
+  for (const match of text.matchAll(LINK_PATTERN)) {
+    const [whole, doctorName, doctorId, hospital] = match;
+    const link = document.createElement('a');
+    link.className = 'post-link';
+    link.style.cssText = 'color:#0b5cab;font-weight:600;text-decoration:underline';
+    let used = whole.length;
+    if (doctorId) {
+      link.href = `profile.html?id=${doctorId}`;
+      link.textContent = `@${doctorName}`;
+    } else if (hospital) {
+      link.href = `find-doctors.html?hospital=${encodeURIComponent(hospital)}`;
+      link.textContent = hospital;
+    } else {
+      const url = whole.replace(/[.,;:!?)\]]+$/, ''); // punctuation after a link is not part of it
+      used = url.length;
+      link.href = url;
+      link.textContent = url;
+      newTab = true;
+    }
+    if (newTab) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    result.append(text.slice(end, match.index), link);
+    end = match.index + used;
+  }
+  result.append(text.slice(end));
+  return result;
+}
+
+/* "Mention colleague", "Tag hospital" and "Add website link" on the create post page. */
+function initPostLinks(editor) {
+  // The editor shows "@Ben Das"; this remembers which doctor or hospital each one means
+  let mentions = [];
+  try { mentions = JSON.parse(localStorage.getItem('postDraftLinks')) || []; } catch (e) { mentions = []; }
+  const toContent = () => [...mentions]
+    .sort((a, b) => b.shown.length - a.shown.length)
+    .reduce((text, m) => text.split(m.shown).join(m.saved), editor.value.trim());
+  const links = { toContent, saveDraft: () => localStorage.setItem('postDraftLinks', JSON.stringify(mentions)) };
+
+  const linkButton = document.querySelector('.attach-trigger[data-attach-type="link"]');
+  if (!linkButton) return links;
+  const grid = linkButton.parentElement;
+
+  const preview = document.getElementById('preview-body-text');
+  const showPreview = () => {
+    if (preview && editor.value.trim()) preview.replaceChildren(richText(toContent(), true));
+  };
+  editor.addEventListener('input', showPreview);
+
+  const panel = document.createElement('div');
+  panel.id = 'mc-link-panel';
+  panel.hidden = true;
+  panel.className = 'mt-gutter-md p-gutter-md rounded border border-light-outline-variant flex flex-col gap-gutter-sm';
+  grid.insertAdjacentElement('afterend', panel);
+
+  const insert = (shown, saved) => {
+    if (saved) mentions = [...mentions.filter((m) => m.shown !== shown), { shown, saved }];
+    const start = editor.selectionStart;
+    const space = start && !/\s$/.test(editor.value.slice(0, start)) ? ' ' : '';
+    const added = `${space}${shown} `;
+    if (editor.value.length + added.length > 3000) {
+      window.showToast?.('The post is full.', 'warning');
+      return;
+    }
+    editor.setRangeText(added, start, editor.selectionEnd, 'end');
+    editor.dispatchEvent(new Event('input'));
+    panel.hidden = true;
+    editor.focus();
+  };
+
+  const open = (placeholder) => {
+    panel.hidden = false;
+    const input = document.createElement('input');
+    input.id = 'mc-link-input';
+    input.className = 'rounded border border-light-outline-variant';
+    input.placeholder = placeholder;
+    input.maxLength = 300;
+    const results = document.createElement('div');
+    results.className = 'flex flex-wrap gap-gutter-sm';
+    panel.replaceChildren(input, results, smallButton('Close', () => { panel.hidden = true; }));
+    input.focus();
+    return { input, results };
+  };
+
+  let doctorsCache;
+  const allDoctors = () => (doctorsCache ||= window.MediConnectAPI.doctors.search());
+
+  const mentionColleague = () => {
+    const { input, results } = open('Type a colleague\'s name');
+    let latest = 0;
+    const show = async () => {
+      const request = ++latest;
+      try {
+        const found = await window.MediConnectAPI.doctors.search({ name: input.value.trim() });
+        if (request !== latest) return; // a newer search is on its way
+        const others = found.filter((d) => d.userId !== window.MediConnectAPI.getUserId()).slice(0, 8);
+        results.replaceChildren(...(others.length ? others.map((doctor) => {
+          const name = doctor.fullName.replace(/[[\]]/g, '');
+          return smallButton(`${name} · ${doctor.specialty}`,
+            () => insert(`@${name}`, `@[${name}](doctor:${doctor.userId})`));
+        }) : ['No doctor found.']));
+      } catch (error) {
+        showRequestError(error);
+      }
+    };
+    input.addEventListener('input', show);
+    show();
+  };
+
+  const tagHospital = async () => {
+    const { input, results } = open('Type a hospital name');
+    let known = [];
+    const show = () => {
+      const typed = input.value.replace(/[[\]]/g, '').trim();
+      const names = known.filter((n) => n.toLowerCase().includes(typed.toLowerCase())).slice(0, 8);
+      if (typed && !names.some((n) => n.toLowerCase() === typed.toLowerCase())) names.push(typed);
+      results.replaceChildren(...names.map((name) =>
+        smallButton(name, () => insert(`#${name}`, `#[${name}](hospital)`))));
+    };
+    input.addEventListener('input', show);
+    try {
+      const [me, doctors] = await Promise.all([window.MediConnectAPI.doctors.getCurrentProfile(), allDoctors()]);
+      known = [...new Set([me, ...doctors].map((d) => (d.workplace || '').replace(/[[\]]/g, '').trim()).filter(Boolean))];
+      show();
+    } catch (error) {
+      showRequestError(error);
+    }
+  };
+
+  const addWebsite = () => {
+    const { input, results } = open('Paste a link, for example https://example.org');
+    const add = () => {
+      let address = input.value.trim();
+      if (!address) return;
+      if (!/^https?:\/\//i.test(address)) address = `https://${address}`;
+      if (/\s/.test(address) || !address.includes('.')) {
+        window.showToast?.('That does not look like a web address.', 'warning');
+        return;
+      }
+      insert(address.replace(/^https?/i, (s) => s.toLowerCase()));
+    };
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') { event.preventDefault(); add(); }
+    });
+    results.replaceChildren(smallButton('Add link', add));
+  };
+
+  const addButton = (id, label, onClick) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = id;
+    button.className = linkButton.className.replace('attach-trigger', '');
+    button.textContent = label;
+    button.addEventListener('click', onClick);
+    grid.appendChild(button);
+  };
+  addButton('mc-mention-btn', '@ Mention colleague', mentionColleague);
+  addButton('mc-hospital-btn', '# Tag hospital', tagHospital);
+
+  const label = linkButton.querySelector('.font-label');
+  if (label) label.textContent = 'Add website link';
+  // Capture and stop, so the page's old sample-attachment code does not also run
+  linkButton.addEventListener('click', (event) => {
+    event.stopImmediatePropagation();
+    addWebsite();
+  }, true);
+  return links;
+}
+
 function createPostCard(post) {
   const card = document.createElement('article');
   card.className =
@@ -163,11 +377,14 @@ function createPostCard(post) {
   const detail = document.createElement('p');
   detail.className = 'font-body text-body-sm text-light-on-surface-variant';
   detail.textContent = post.specialty || '';
-  header.append(author, detail);
+  const heading = document.createElement('div');
+  heading.append(author, detail);
+  header.className = 'mb-gutter-md flex items-center gap-gutter-md';
+  header.append(picture(post.authorPhoto, 44), heading);
 
   const content = document.createElement('p');
   content.className = 'font-body text-body-lg text-light-on-surface whitespace-pre-wrap mb-gutter-lg';
-  content.textContent = post.content;
+  content.appendChild(richText(post.content));
 
   const footer = document.createElement('footer');
   footer.className = 'pt-gutter-md border-t border-light-outline-variant/40 flex items-center gap-gutter-sm';
@@ -216,7 +433,16 @@ function createPostCard(post) {
       card.remove();
     }));
   }
-  card.append(header, content, footer, comments.section);
+  card.append(header, content);
+  if (post.imageKey) {
+    const image = document.createElement('img');
+    image.className = 'post-image w-full rounded-md mb-gutter-lg';
+    image.style.cssText = 'max-height:420px;object-fit:contain';
+    image.src = window.MC_fileUrl(post.imageKey);
+    image.alt = 'Picture attached to this post';
+    card.appendChild(image);
+  }
+  card.append(footer, comments.section);
   return card;
 }
 
@@ -231,6 +457,13 @@ function initFindDoctors() {
   if (nameInput && params.has('q')) nameInput.value = params.get('q');
 
   let searchTimer;
+  // Opened from a hospital link in a post
+  const hospitalSelect = document.getElementById('filter-hospital');
+  const hospital = params.get('hospital');
+  if (hospital && hospitalSelect) {
+    hospitalSelect.add(new Option(hospital, hospital, true, true));
+  }
+
   const search = async () => {
     if (!requireLogin()) return;
     try {
@@ -260,6 +493,20 @@ function initFindDoctors() {
   search();
 }
 
+function picture(photo, size) {
+  const image = document.createElement('img');
+  image.src = photo || window.MC_DEFAULT_AVATAR;
+  image.alt = '';
+  image.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;object-fit:cover;flex:none`;
+  return image;
+}
+
+function avatar(doctor) {
+  const image = picture(doctor.photo, 56);
+  image.style.marginBottom = '8px';
+  return image;
+}
+
 function createDoctorCard(doctor) {
   const card = document.createElement('article');
   card.className =
@@ -287,7 +534,7 @@ function createDoctorCard(doctor) {
   const location = document.createElement('p');
   location.className = 'text-light-on-surface-variant';
   location.textContent = doctor.location || 'Location not provided';
-  details.append(name, specialty, workplace, location);
+  details.append(avatar(doctor), name, specialty, workplace, location);
 
   const actions = document.createElement('footer');
   actions.className = 'pt-gutter-md mt-gutter-md border-t border-light-outline-variant/40 flex gap-gutter-sm';
@@ -414,7 +661,7 @@ function createConnectionCard(profile, connection, actionLabel) {
     await window.MediConnectAPI.network.remove(connection.id);
     await initNetwork();
   }));
-  card.append(name, details, actions);
+  card.append(avatar(profile), name, details, actions);
   return card;
 }
 
@@ -431,7 +678,7 @@ function createInvitationCard(invitation, profile) {
   details.textContent = [profile.specialty, profile.workplace, profile.location]
     .filter(Boolean)
     .join(' · ');
-  summary.append(name, details);
+  summary.append(avatar(profile), name, details);
 
   const actions = document.createElement('div');
   actions.className = 'flex items-center gap-gutter-sm';
@@ -468,8 +715,70 @@ function createInvitationCard(invitation, profile) {
   return card;
 }
 
+/* The page was designed with a sample doctor's details. Start everyone from an empty profile. */
+function clearSampleProfile(main) {
+  ['experience', 'education', 'skills', 'publications', 'activity'].forEach((name) => {
+    const heading = main.querySelector(`#${name}-heading`);
+    if (!heading) return;
+    const empty = document.createElement('p');
+    empty.id = `${name}-text`;
+    empty.className = 'text-light-on-surface-variant mt-gutter-md';
+    empty.textContent = 'Nothing added yet.';
+    heading.closest('section').replaceChildren(heading, empty);
+  });
+  const progress = main.querySelector('[role="progressbar"]');
+  if (progress) progress.parentElement.hidden = true;
+  main.querySelector('h1')?.parentElement.querySelectorAll('.material-symbols-outlined').forEach((icon) => {
+    if (icon.textContent.trim() === 'verified') icon.remove();
+  });
+  main.querySelectorAll('span, button, div').forEach((element) => {
+    const text = element.textContent.trim().replace(/^check_circle\s*/, '');
+    if (text === 'Open to Collaborations' || text === 'Verified Cardiologist') element.hidden = true;
+  });
+}
+
+/* Opens the file chooser, uploads the picture and hands back its key. */
+function picturePicker(id, options, onKey) {
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.id = id;
+  picker.accept = 'image/jpeg,image/png';
+  picker.hidden = true;
+  document.body.appendChild(picker);
+  picker.addEventListener('change', async () => {
+    const file = picker.files[0];
+    picker.value = '';
+    if (!file) return;
+    try {
+      await onKey(await window.MC_uploadImage(file, options));
+    } catch (error) {
+      showRequestError(error);
+    }
+  });
+  return picker;
+}
+
+function bannerPicker(button, image) {
+  const picker = picturePicker('mc-banner-picker', { square: false, max: 1600 }, async (key) => {
+    const me = await window.MediConnectAPI.doctors.updateBanner(key);
+    image.src = me.banner;
+    window.showToast?.('Banner saved.', 'success');
+  });
+  // Capture and stop, so the page's old sample-picture code does not also run
+  button.addEventListener('click', (event) => {
+    event.stopImmediatePropagation();
+    picker.click();
+  }, true);
+}
+
 async function initProfile() {
   if (!requireLogin()) return;
+  const page = document.querySelector('main');
+  const cover = page?.querySelector('img[alt="Academic medical center atrium banner"]');
+  const coverButton = page?.querySelector('button[aria-label="Edit cover banner"]');
+  if (page) clearSampleProfile(page);
+  if (cover) cover.src = window.MC_DEFAULT_BANNER;
+  if (coverButton) coverButton.hidden = true;
 
   const id = new URLSearchParams(window.location.search).get('id');
   try {
@@ -491,10 +800,28 @@ async function initProfile() {
       if (value && icon.nextElementSibling) icon.nextElementSibling.textContent = value;
       if (icon.textContent.trim() === 'group') icon.parentElement.hidden = true;
     });
+    const picture = main?.querySelector('img[alt="Dr. Ananya Sharma"]');
+    if (picture) {
+      picture.src = profile.photo || window.MC_DEFAULT_AVATAR;
+      picture.alt = profile.fullName;
+    }
     const about = main?.querySelector('#about-heading + p');
     if (about) about.textContent = profile.education || 'No biography has been added yet.';
 
     const own = profile.userId === window.MediConnectAPI.getUserId();
+    const experience = document.getElementById('experience-text');
+    const work = [profile.workplace, profile.experience].filter(Boolean).join(' · ');
+    if (experience && work) experience.textContent = work;
+    const skills = document.getElementById('skills-text');
+    if (skills) skills.textContent = profile.specialty;
+    if (cover) {
+      cover.src = profile.banner || window.MC_DEFAULT_BANNER;
+      cover.alt = `${profile.fullName} banner`;
+    }
+    if (coverButton && own && cover) {
+      coverButton.hidden = false;
+      bannerPicker(coverButton, cover);
+    }
     document.querySelectorAll('main button').forEach((button) => {
       const label = button.textContent;
       if (!own && label.includes('Edit Profile')) button.hidden = true;
@@ -515,6 +842,7 @@ function initCreatePost() {
 
   document.querySelectorAll('.attachment-card, [data-preview-attach-id]').forEach((el) => el.remove());
   editor.maxLength = 3000;
+  const postLinks = initPostLinks(editor);
   const draft = localStorage.getItem('postDraft');
   if (draft) {
     editor.value = draft;
@@ -523,14 +851,17 @@ function initCreatePost() {
   document.getElementById('save-draft-btn')?.addEventListener('click', (event) => {
     event.stopImmediatePropagation();
     localStorage.setItem('postDraft', editor.value);
+    postLinks.saveDraft();
     window.showToast?.('Draft saved in this browser.', 'success');
   }, true);
+
+  const attach = initPictureAttachment();
 
   publishButton.addEventListener('click', async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
     if (!requireLogin()) return;
-    const content = editor.value.trim();
+    const content = postLinks.toContent();
     if (!content) {
       window.showToast?.('Write something before publishing.', 'warning');
       return;
@@ -538,8 +869,10 @@ function initCreatePost() {
 
     publishButton.disabled = true;
     try {
-      await window.MediConnectAPI.posts.create({ content });
+      const imageKey = attach.file ? await window.MC_uploadImage(attach.file, { square: false, max: 1600 }) : null;
+      await window.MediConnectAPI.posts.create({ content, imageKey });
       localStorage.removeItem('postDraft');
+      localStorage.removeItem('postDraftLinks');
       window.showToast?.('Post published to your medical network.', 'success');
       window.location.href = 'index.html';
     } catch (error) {
@@ -558,11 +891,75 @@ function initCreatePost() {
   });
 }
 
+/* "Upload Image" on the create post page: choose, preview, remove. It uploads on Publish. */
+function initPictureAttachment() {
+  const chosen = { file: null };
+  const button = document.querySelector('.attach-trigger[data-attach-type="image"]');
+  const list = document.getElementById('attachment-preview-list');
+  const preview = document.getElementById('preview-attachment-container');
+  if (!button || !list) return chosen;
+
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.id = 'mc-post-picker';
+  picker.accept = 'image/jpeg,image/png';
+  picker.hidden = true;
+  document.body.appendChild(picker);
+
+  const clear = () => {
+    chosen.file = null;
+    list.replaceChildren();
+    preview?.replaceChildren();
+  };
+  picker.addEventListener('change', () => {
+    const file = picker.files[0];
+    picker.value = '';
+    if (!file) return;
+    if (!['image/jpeg', 'image/png'].includes(file.type)) {
+      window.showToast?.('Choose a JPG or PNG picture.', 'warning');
+      return;
+    }
+    clear();
+    chosen.file = file;
+    const url = URL.createObjectURL(file);
+    const row = document.createElement('div');
+    row.className = 'attachment-card flex items-center justify-between gap-gutter-md p-gutter-sm rounded border border-light-outline-variant/60';
+    const name = document.createElement('span');
+    name.textContent = file.name;
+    row.append(name, smallButton('Remove', clear));
+    list.appendChild(row);
+    if (preview) {
+      const image = document.createElement('img');
+      image.src = url;
+      image.alt = 'Picture to be posted';
+      image.className = 'w-full h-56 object-cover rounded';
+      preview.appendChild(image);
+    }
+  });
+  button.addEventListener('click', (event) => {
+    event.stopImmediatePropagation();
+    picker.click();
+  }, true);
+  return chosen;
+}
+
 async function initEditProfile() {
   if (!requireLogin()) return;
   const byId = (id) => document.getElementById(id);
   const saveButton = byId('save-changes-btn');
   if (!saveButton) return;
+  initPhotoButtons();
+  const progress = document.querySelector('[role="progressbar"]');
+  if (progress) progress.parentElement.hidden = true; // sample "85% complete"
+  const cover = byId('cover-preview-img');
+  const coverButton = byId('change-cover-btn');
+  if (cover && coverButton) {
+    cover.src = window.MC_DEFAULT_BANNER;
+    bannerPicker(coverButton, cover);
+    window.MediConnectAPI.doctors.getCurrentProfile()
+      .then((me) => { if (me.banner) cover.src = me.banner; })
+      .catch(showRequestError);
+  }
 
   try {
     const profile = await window.MediConnectAPI.doctors.getCurrentProfile();
@@ -610,6 +1007,41 @@ async function initEditProfile() {
     } finally {
       saveButton.disabled = false;
     }
+  }, true);
+}
+
+function initPhotoButtons() {
+  const image = document.getElementById('profile-photo-img');
+  const initials = document.getElementById('profile-photo-initials');
+  const upload = document.getElementById('upload-photo-btn');
+  const remove = document.getElementById('remove-photo-btn');
+  if (!image || !upload || !remove) return;
+
+  const show = (photo) => {
+    image.src = photo || window.MC_DEFAULT_AVATAR;
+    image.hidden = false;
+    if (initials) initials.hidden = true;
+    const headerImage = document.querySelector('#profile-menu-btn img');
+    if (headerImage) headerImage.src = image.src;
+  };
+  show(null);
+  window.MediConnectAPI.doctors.getCurrentProfile().then((me) => show(me.photo)).catch(showRequestError);
+
+  const save = async (key, message) => {
+    const me = await window.MediConnectAPI.doctors.updatePhoto(key);
+    show(me.photo);
+    window.showToast?.(message, 'success');
+  };
+  const picker = picturePicker('mc-photo-picker', {}, (key) => save(key, 'Photo saved.'));
+
+  // Capture and stop, so the page's old sample-photo code does not also run
+  upload.addEventListener('click', (event) => {
+    event.stopImmediatePropagation();
+    picker.click();
+  }, true);
+  remove.addEventListener('click', (event) => {
+    event.stopImmediatePropagation();
+    save('', 'Photo removed.').catch(showRequestError);
   }, true);
 }
 

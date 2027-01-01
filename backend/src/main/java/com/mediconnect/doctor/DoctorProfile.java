@@ -13,6 +13,8 @@ public class DoctorProfile {
     private String workplace;
     private String education;
     private String experience;
+    private String photo;
+    private String banner;
 
     protected DoctorProfile() {}
 
@@ -31,6 +33,16 @@ public class DoctorProfile {
         this.experience = r.experience();
     }
 
+    public void changePhoto(String newPhoto) {
+        this.photo = newPhoto;
+    }
+
+    public void changeBanner(String newBanner) {
+        this.banner = newBanner;
+    }
+
+    public String getPhoto() { return photo; }
+    public String getBanner() { return banner; }
     public Long getUserId() { return userId; }
     public String getFullName() { return fullName; }
     public String getSpecialty() { return specialty; }

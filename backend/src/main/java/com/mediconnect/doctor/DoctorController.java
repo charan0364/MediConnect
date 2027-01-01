@@ -3,6 +3,7 @@ package com.mediconnect.doctor;
 import com.mediconnect.common.CurrentUser;
 import com.mediconnect.common.Errors;
 import com.mediconnect.common.Paging;
+import com.mediconnect.media.MediaService;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -15,8 +16,11 @@ import org.springframework.web.bind.annotation.*;
 public class DoctorController {
     private final DoctorProfileRepository profiles;
 
-    public DoctorController(DoctorProfileRepository profiles) {
+    private final MediaService media;
+
+    public DoctorController(DoctorProfileRepository profiles, MediaService media) {
         this.profiles = profiles;
+        this.media = media;
     }
 
     @GetMapping
@@ -37,6 +41,28 @@ public class DoctorController {
         DoctorProfile profile = find(CurrentUser.id(jwt));
         profile.update(request);
         return profiles.save(profile);
+    }
+
+    @PutMapping("/me/photo")
+    public DoctorProfile updatePhoto(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody PhotoRequest request) {
+        DoctorProfile profile = find(CurrentUser.id(jwt));
+        profile.changePhoto(fileUrl(request.key(), profile.getUserId()));
+        return profiles.save(profile);
+    }
+
+    @PutMapping("/me/banner")
+    public DoctorProfile updateBanner(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody PhotoRequest request) {
+        DoctorProfile profile = find(CurrentUser.id(jwt));
+        profile.changeBanner(fileUrl(request.key(), profile.getUserId()));
+        return profiles.save(profile);
+    }
+
+    private String fileUrl(String key, Long me) {
+        if (key == null || key.isEmpty()) {
+            return null;
+        }
+        media.requireOwner(key, me);
+        return "/api/files/" + key;
     }
 
     @GetMapping("/{id}")

@@ -51,7 +51,17 @@ public class AuthService {
                 .filter(u -> !tooLongForBcrypt(request.password()))
                 .filter(u -> passwords.matches(request.password(), u.getPasswordHash()))
                 .orElseThrow(() -> Errors.unauthorized("Wrong email or password"));
+        ensureProfile(user);
         return tokenFor(user);
+    }
+
+    /** Every account has a profile. If one is missing, make a default one at login. */
+    private void ensureProfile(User user) {
+        if (!profiles.existsById(user.getId())) {
+            String name = user.getEmail().split("@")[0];
+            profiles.save(new DoctorProfile(user.getId(), name.substring(0, Math.min(name.length(), 100)),
+                    "General Medicine"));
+        }
     }
 
     private AuthResponse tokenFor(User user) {
